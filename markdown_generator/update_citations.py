@@ -4,7 +4,8 @@ import urllib.parse
 import os
 
 # Using the token identified in the workspace
-TOKEN = "jvf3B91yXPfgdfLZCQ7yU0SrQDbBphlkh3DsOLuz"
+# ADS API token is read from the environment; never store it in this file.
+TOKEN = os.environ.get("ADS_API_TOKEN", "")
 HEADERS = {'Authorization': f'Bearer {TOKEN}', 'Content-Type': 'application/json'}
 ORCID = "0000-0003-3616-6486"
 
@@ -56,7 +57,13 @@ def calculate_stats(docs):
     }
 
 if __name__ == "__main__":
+    if not TOKEN:
+        print("ADS_API_TOKEN not set; leaving _data/pub_stats.yml citation stats unchanged.")
+        raise SystemExit(0)
     docs = get_ads_data(ORCID)
+    if not docs:
+        print("No ADS results; leaving _data/pub_stats.yml citation stats unchanged.")
+        raise SystemExit(0)
     stats = calculate_stats(docs)
     
     print(f"Total Citations: {stats['total_citations']}")

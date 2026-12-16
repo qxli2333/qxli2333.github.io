@@ -5,7 +5,8 @@ PUB_DIR = os.path.join(os.path.dirname(__file__), '../_publications')
 PAGES_DIR = os.path.join(os.path.dirname(__file__), '../_pages')
 
 bao_keywords = ['desi', 'bao', 'baryon acoustic', 'lyman alpha', 'lyensuremathalpha', 'ly$\\alpha$']
-weak_lensing_keywords = ['weak gravitational lensing', 'weak lensing', 'unions', 'shear', 'lensing', '2dfis']
+weak_lensing_keywords = ['weak gravitational lensing', 'weak lensing', 'unions', 'shear', 'lensing', '2dfis', 'two deep fields', 'rotation curve']
+bao_exclude_keywords = ['milky way']
 galaxy_evolution_keywords = ['active galactic nuclei', 'supermassive black holes', 'active galaxies', 'agn', 'black hole', 'halo mass-observable', 'radio agn', 'quiescence']
 
 def load_publications():
@@ -42,7 +43,7 @@ def load_publications():
         # Combine title and keywords for topic matching
         search_text = (title + " " + keywords).lower()
         
-        is_bao = any(k in search_text for k in bao_keywords)
+        is_bao = any(k in search_text for k in bao_keywords) and not any(k in search_text for k in bao_exclude_keywords)
         is_wl = any(k in search_text for k in weak_lensing_keywords)
         is_gal_evo = any(k in search_text for k in galaxy_evolution_keywords)
         

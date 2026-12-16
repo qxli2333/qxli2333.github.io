@@ -5,7 +5,8 @@ import urllib.request
 import json
 import time
 
-TOKEN = "jvf3B91yXPfgdfLZCQ7yU0SrQDbBphlkh3DsOLuz"
+# ADS API token is read from the environment; never store it in this file.
+TOKEN = os.environ.get("ADS_API_TOKEN", "")
 HEADERS = {'Authorization': f'Bearer {TOKEN}', 'Content-Type': 'application/json'}
 
 def fetch_keywords_from_ads(bibcode):

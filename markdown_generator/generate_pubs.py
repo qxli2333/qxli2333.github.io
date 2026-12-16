@@ -37,7 +37,8 @@ journal_map = {
     'Astronomy \\& Astrophysics': 'Astronomy & Astrophysics'
 }
 
-TOKEN = "jvf3B91yXPfgdfLZCQ7yU0SrQDbBphlkh3DsOLuz"
+# ADS API token is read from the environment; never store it in this file.
+TOKEN = os.environ.get("ADS_API_TOKEN", "")
 HEADERS = {'Authorization': f'Bearer {TOKEN}', 'Content-Type': 'application/json'}
 
 def fetch_abstract_from_ads(bibcode):
@@ -115,7 +116,10 @@ for bib_id in bibdata.entries:
             break
         first = clean_text(" ".join(author.first_names))
         last = clean_text(" ".join(author.last_names))
-        
+        if last.lower() == "others" and not first:
+            author_str += " et al."
+            break
+
         # Highlight Qinxun Li
         author_name = f"{first} {last}".strip()
         if last.lower() == "li" and first.lower() in ["qinxun", "q.", "q"]:
@@ -209,10 +213,17 @@ for bib_id in bibdata.entries:
 # Write stats
 data_dir = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "_data"))
 os.makedirs(data_dir, exist_ok=True)
-with open(os.path.join(data_dir, "pub_stats.yml"), "w") as f:
+stats_path = os.path.join(data_dir, "pub_stats.yml")
+# Keep the ADS citation fields written by update_citations.py
+kept = []
+if os.path.exists(stats_path):
+    with open(stats_path) as f:
+        kept = [l for l in f if l.split(":", 1)[0].strip() not in ("total", "first_author", "selected")]
+with open(stats_path, "w") as f:
     f.write(f"total: {total_papers}\n")
     f.write(f"first_author: {first_author_papers}\n")
     f.write(f"selected: {selected_papers}\n")
+    f.writelines(kept)
 
 # Save fetched abstracts back to the bib file
 if fetched_abstracts:
