@@ -9,24 +9,27 @@ redirect_from:
 
 {% include base_path %}
 
-Resources of Lectures
-=====
-* [Large Scale Structure Course Notes](https://qxli2333.github.io/files/LSS_note.pdf)
-  * Course notes I took during *Large Scale Structures of Universe* 2022 Spring
-  * Password: LSS_QinxunLi
-  * **Please don't upload this file to other platform without my permission**
-  
-<!-- * [Notes on Statistics](https://qxli2333.github.io/files/Stat_note.pdf)
-  * Notes I took during 2020 Spring
-  * Cover most of *Probability and Statistics* course in USTC
-  * Password: Stat_QinxunLi -->
-  
-* [Notes on Cosmology](https://qxli2333.github.io/files/Cosmo_note.pdf)
-  * Notes I took during 2020 Summer
-  * Cover most of *Cosmology* graduate course and half of *Particle Cosmology* graduate course in USTC
-  * Password: Cosmo_QinxunLi
+<h2>Lecture Notes &amp; Resources</h2>
 
-<!-- PDF version of my CV -->
-<!-- ===== -->
-<!-- [My CV](https://qxli2333.github.io/files/Entire_CV.pdf) -->
+<div class="ui-resource-card">
+  <div class="ui-resource-card__top">
+    <h3 class="ui-resource-card__title">Large Scale Structure Course Notes</h3>
+    <a class="ui-btn ui-btn--sm ui-btn--primary" href="{{ base_path }}/files/LSS_note.pdf" target="_blank" rel="noopener"><i class="fas fa-download" aria-hidden="true"></i> Download PDF</a>
+  </div>
+  <p class="ui-resource-card__desc">Course notes taken during <em>Large Scale Structures of the Universe</em> (2022 Spring).</p>
+  <div class="ui-resource-card__meta">
+    <span class="ui-resource-card__pw">Password: LSS_QinxunLi</span>
+    <span>Please do not re-upload to other platforms without permission.</span>
+  </div>
+</div>
 
+<div class="ui-resource-card">
+  <div class="ui-resource-card__top">
+    <h3 class="ui-resource-card__title">Notes on Cosmology</h3>
+    <a class="ui-btn ui-btn--sm ui-btn--primary" href="{{ base_path }}/files/Cosmo_note.pdf" target="_blank" rel="noopener"><i class="fas fa-download" aria-hidden="true"></i> Download PDF</a>
+  </div>
+  <p class="ui-resource-card__desc">Course notes taken during 2020 Summer, covering most of the graduate <em>Cosmology</em> course and half of the graduate <em>Particle Cosmology</em> course at USTC.</p>
+  <div class="ui-resource-card__meta">
+    <span class="ui-resource-card__pw">Password: Cosmo_QinxunLi</span>
+  </div>
+</div>

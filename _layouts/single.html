@@ -34,24 +34,42 @@ layout: default
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% endif %}
         
-        {% if page.collection == 'teaching' %}
-          <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.venue and page.date %}
-          <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.collection == 'blog' %}
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-        
-             
-        {% if page.citation %}
-          <p>{{ page.citation }} </p>
-        {% endif %}
-        {% if page.annotation %}
-          <p><strong>Contribution:</strong> {{ page.annotation }}</p>
-        {% endif %}
-        {% if page.paperurl %}
-          <p>Download <a href="{{ page.paperurl }}"><u>here</u></a></p>
+        {% if page.collection == 'publications' %}
+          <div class="pub-meta-box">
+            {% if page.venue or page.date %}
+              <p>
+                {% if page.pub_type == "1_first_author" %}<span class="ui-badge ui-badge--accent">First Author</span> {% elsif page.pub_type == "2_selected" %}<span class="ui-badge ui-badge--teal">Selected</span> {% endif %}
+                {% if page.venue %}Published in <em>{{ page.venue }}</em>{% if page.date %}, {{ page.date | date: "%Y" }}{% endif %}{% elsif page.date %}{{ page.date | date: "%Y" }}{% endif %}
+              </p>
+            {% endif %}
+            {% if page.citation %}
+              <p>{{ page.citation }}</p>
+            {% endif %}
+            {% if page.annotation %}
+              <p><strong>Contribution:</strong> {{ page.annotation }}</p>
+            {% endif %}
+            {% if page.paperurl %}
+              <p><a class="ui-btn ui-btn--sm ui-btn--primary" href="{{ page.paperurl }}" target="_blank" rel="noopener">Download Paper</a></p>
+            {% endif %}
+          </div>
+        {% else %}
+          {% if page.collection == 'teaching' %}
+            <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+          {% elsif page.venue and page.date %}
+            <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+          {% elsif page.collection == 'blog' %}
+          {% elsif page.date %}
+            <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
+          {% endif %}
+          {% if page.citation %}
+            <p>{{ page.citation }} </p>
+          {% endif %}
+          {% if page.annotation %}
+            <p><strong>Contribution:</strong> {{ page.annotation }}</p>
+          {% endif %}
+          {% if page.paperurl %}
+            <p>Download <a href="{{ page.paperurl }}"><u>here</u></a></p>
+          {% endif %}
         {% endif %}
     
         </header>
