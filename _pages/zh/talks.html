@@ -1,0 +1,18 @@
+---
+layout: archive
+title: "学术报告"
+permalink: /zh/talks/
+author_profile: true
+lang: zh
+lang_url: /talks/
+---
+
+<p class="ui-hint">共 {{ site.talks_zh.size }} 场邀请报告、学术研讨会及会议报告，按时间倒序排列。</p>
+
+{% if site.talkmap_link == true %}
+<p><a class="ui-btn ui-btn--sm" href="/talkmap.html">查看报告地图 &rarr;</a></p>
+{% endif %}
+
+{% for post in site.talks_zh reversed %}
+  {% include archive-single-talk.html %}
+{% endfor %}

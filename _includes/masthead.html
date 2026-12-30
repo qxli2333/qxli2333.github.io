@@ -1,4 +1,15 @@
 {% include base_path %}
+{% include language-alternate.html %}
+
+{% if current_lang == "zh" %}
+  {% assign nav_links = site.data.navigation.main_zh %}
+  {% assign home_url = "/zh/" %}
+  {% assign brand_title = site.title_zh | default: site.title %}
+{% else %}
+  {% assign nav_links = site.data.navigation.main %}
+  {% assign home_url = "/" %}
+  {% assign brand_title = site.title %}
+{% endif %}
 
 <div class="masthead">
   <div class="masthead__inner-wrap">
@@ -6,8 +17,8 @@
       <nav id="site-nav" class="greedy-nav">
         <button><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}{{ home_url }}">{{ brand_title }}</a></li>
+          {% for link in nav_links %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
             {% else %}
@@ -18,13 +29,23 @@
               {% assign is_active = true %}
             {% elsif link.url == '/about/' and page.url == '/' %}
               {% assign is_active = true %}
+            {% elsif link.url == '/zh/' and page.url == '/zh/' %}
+              {% assign is_active = true %}
             {% elsif link.url == '/research/' and page.url contains '/research/' %}
+              {% assign is_active = true %}
+            {% elsif link.url == '/zh/research/' and page.url contains '/zh/research/' %}
               {% assign is_active = true %}
             {% elsif link.url == '/publications/' and page.url contains '/publication' %}
               {% assign is_active = true %}
+            {% elsif link.url == '/zh/publications/' and page.url contains '/zh/publication' %}
+              {% assign is_active = true %}
             {% elsif link.url == '/talks/' and page.url contains '/talks/' %}
               {% assign is_active = true %}
+            {% elsif link.url == '/zh/talks/' and page.url contains '/zh/talks/' %}
+              {% assign is_active = true %}
             {% elsif link.url == '/blog/' and page.url contains '/blog/' %}
+              {% assign is_active = true %}
+            {% elsif link.url == '/zh/blog/' and page.url contains '/zh/blog/' %}
               {% assign is_active = true %}
             {% endif %}
             <li class="masthead__menu-item{% if is_active %} is-active{% endif %}"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
@@ -32,6 +53,12 @@
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      {% if alt_url %}
+      <a class="lang-switch" href="{{ base_path }}{{ alt_url }}" title="{% if current_lang == 'zh' %}Switch to English{% else %}切换到中文{% endif %}" aria-label="{% if current_lang == 'zh' %}Switch to English{% else %}切换到中文{% endif %}">
+        <i class="fas fa-globe" aria-hidden="true"></i>
+        <span>{% if current_lang == "zh" %}EN{% else %}中文{% endif %}</span>
+      </a>
+      {% endif %}
     </div>
   </div>
 </div>

@@ -1,4 +1,4 @@
-# main links links
+# main links
 main:
   - title: "Research"
     url: /research/
@@ -29,3 +29,25 @@ main:
     
   # - title: "Guide"
   #   url: /markdown/
+
+main_zh:
+  - title: "研究方向"
+    url: /zh/research/
+
+  - title: "论文发表"
+    url: /zh/publications/
+
+  - title: "学术报告"
+    url: /zh/talks/
+
+  - title: "博客"
+    url: /zh/blog/
+
+  - title: "简历"
+    url: /zh/cv/
+
+  - title: "资料下载"
+    url: /zh/download/
+
+  - title: "关于我"
+    url: /zh/

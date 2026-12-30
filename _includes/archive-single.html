@@ -1,4 +1,5 @@
 {% include base_path %}
+{% assign current_lang = page.lang | default: "en" %}
 
 {% if post.header.teaser %}
   {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
@@ -12,7 +13,7 @@
   {% assign title = post.title %}
 {% endif %}
 
-{% if post.collection == 'publications' %}
+{% if post.collection == 'publications' or post.collection == 'publications_zh' %}
   {% assign card_mod = "" %}
   {% if post.pub_type == "1_first_author" %}
     {% assign card_mod = " pub-card--first" %}
@@ -23,9 +24,9 @@
     <article class="pub-card{{ card_mod }}" itemscope itemtype="http://schema.org/ScholarlyArticle">
       <div class="pub-card__header">
         {% if post.pub_type == "1_first_author" %}
-          <span class="ui-badge ui-badge--accent">First Author</span>
+          <span class="ui-badge ui-badge--accent">{% if current_lang == 'zh' %}第一作者{% else %}First Author{% endif %}</span>
         {% elsif post.pub_type == "2_selected" %}
-          <span class="ui-badge ui-badge--teal">Selected</span>
+          <span class="ui-badge ui-badge--teal">{% if current_lang == 'zh' %}代表作{% else %}Selected{% endif %}</span>
         {% endif %}
         {% if post.venue %}
           <span class="ui-badge">{{ post.venue }}{% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}</span>
@@ -47,13 +48,13 @@
       {% endif %}
 
       {% if post.annotation %}
-        <div class="pub-card__contribution"><strong>Contribution:</strong> {{ post.annotation }}</div>
+        <div class="pub-card__contribution"><strong>{% if current_lang == 'zh' %}主要贡献：{% else %}Contribution:{% endif %}</strong> {{ post.annotation }}</div>
       {% endif %}
 
       <div class="pub-card__footer">
-        <a class="ui-btn ui-btn--sm" href="{{ base_path }}{{ post.url }}" rel="permalink">Abstract &amp; Figures &rarr;</a>
+        <a class="ui-btn ui-btn--sm" href="{{ base_path }}{{ post.url }}" rel="permalink">{% if current_lang == 'zh' %}摘要与图表 &rarr;{% else %}Abstract &amp; Figures &rarr;{% endif %}</a>
         {% if post.paperurl %}
-          <a class="ui-btn ui-btn--sm" href="{{ post.paperurl }}" target="_blank" rel="noopener">Paper / PDF</a>
+          <a class="ui-btn ui-btn--sm" href="{{ post.paperurl }}" target="_blank" rel="noopener">{% if current_lang == 'zh' %}论文 / PDF{% else %}Paper / PDF{% endif %}</a>
         {% endif %}
       </div>
     </article>
@@ -88,13 +89,13 @@
       {% if post.collection == 'teaching' %}
         <p>{{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }}</p>
       {% elsif post.date %}
-        <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
+        <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {% if current_lang == 'zh' %}发布于：{% else %}{{ site.data.ui-text[site.locale].date_label | default: "Published:" }}{% endif %}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{% if current_lang == 'zh' %}{{ post.date | default: "1900-01-01" | date: "%Y年%-m月%-d日" }}{% else %}{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}{% endif %}</time></p>
       {% endif %}
 
       {% if post.excerpt and site.read_more != 'enabled' %}
         <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
       {% elsif post.excerpt and site.read_more == 'enabled' %}
-        <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }} <strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a></strong></p>
+        <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }} <strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">{% if current_lang == 'zh' %}阅读更多{% else %}Read more{% endif %}</a></strong></p>
       {% endif %}
     </article>
   </div>

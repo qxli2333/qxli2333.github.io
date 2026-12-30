@@ -8,6 +8,7 @@
 # Site Settings
 locale                   : "en-US"
 title                    : "Qinxun Li"
+title_zh                 : "李秦埙"
 title_separator          : "-"
 name                     : &name "Qinxun"
 description              : &description "personal description"
@@ -81,9 +82,12 @@ analytics:
 # Site Author
 author:
   name             : "Qinxun Li"
+  name_zh          : "李秦埙"
   avatar           : "profile.jpg"
   bio              : "Graduate student at Department of Physics and Astronomy in University of Utah"
+  bio_zh           : "犹他大学物理与天文系博士研究生"
   location         : "Salt Lake City, UT, USA"
+  location_zh      : "美国犹他州盐湖城"
   employer         :
   # pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   googlescholar    : #"http://yourfullgooglescholarurl.com"
@@ -181,15 +185,24 @@ collections:
   publications:
     output: true
     permalink: /:collection/:path/
+  publications_zh:
+    output: true
+    permalink: /zh/publication/:path/
   portfolio:
     output: true
     permalink: /:collection/:path/
   talks:
     output: true
     permalink: /:collection/:path/
+  talks_zh:
+    output: true
+    permalink: /zh/talks/:path/
   blog:
     output: true
     permalink: /:collection/:path/
+  blog_zh:
+    output: true
+    permalink: /zh/blog/:path/
 
 
 # Defaults
@@ -212,6 +225,15 @@ defaults:
     values:
       layout: single
       author_profile: true
+      lang: en
+  # _pages/zh
+  - scope:
+      path: "_pages/zh"
+      type: pages
+    values:
+      layout: single
+      author_profile: true
+      lang: zh
   # _teaching
   # - scope:
   #     path: ""
@@ -230,6 +252,17 @@ defaults:
       author_profile: true
       share: true
       comments: true
+      lang: en
+  # _publications_zh
+  - scope:
+      path: ""
+      type: publications_zh
+    values:
+      layout: single
+      author_profile: true
+      share: true
+      comments: true
+      lang: zh
   # _portfolio
   - scope:
       path: ""
@@ -247,6 +280,16 @@ defaults:
       layout: single
       author_profile: true
       share: true
+      lang: en
+  # _blog_zh
+  - scope:
+      path: ""
+      type: blog_zh
+    values:
+      layout: single
+      author_profile: true
+      share: true
+      lang: zh
   # _talks
   - scope:
       path: ""
@@ -255,6 +298,16 @@ defaults:
       layout: talk
       author_profile: true
       share: true
+      lang: en
+  # _talks_zh
+  - scope:
+      path: ""
+      type: talks_zh
+    values:
+      layout: talk
+      author_profile: true
+      share: true
+      lang: zh
 
 # Sass/SCSS
 sass:

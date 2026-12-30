@@ -1,0 +1,29 @@
+{% comment %}Resolve a real language counterpart; do not advertise untranslated routes.{% endcomment %}
+{% assign current_lang = page.lang | default: "en" %}
+{% assign alt_url = nil %}
+{% assign alt_page = nil %}
+{% if page.lang_url %}
+  {% assign candidate_url = page.lang_url %}
+{% elsif current_lang == "zh" %}
+  {% assign candidate_url = page.url | remove_first: "/zh" %}
+{% else %}
+  {% assign candidate_url = page.url | prepend: "/zh" %}
+{% endif %}
+{% if page.collection == "publications" %}
+  {% assign alt_page = site.publications_zh | where: "url", candidate_url | first %}
+{% elsif page.collection == "publications_zh" %}
+  {% assign alt_page = site.publications | where: "url", candidate_url | first %}
+{% elsif page.collection == "blog" %}
+  {% assign alt_page = site.blog_zh | where: "url", candidate_url | first %}
+{% elsif page.collection == "blog_zh" %}
+  {% assign alt_page = site.blog | where: "url", candidate_url | first %}
+{% elsif page.collection == "talks" %}
+  {% assign alt_page = site.talks_zh | where: "url", candidate_url | first %}
+{% elsif page.collection == "talks_zh" %}
+  {% assign alt_page = site.talks | where: "url", candidate_url | first %}
+{% else %}
+  {% assign alt_page = site.pages | where: "url", candidate_url | first %}
+{% endif %}
+{% if alt_page %}
+  {% assign alt_url = alt_page.url %}
+{% endif %}

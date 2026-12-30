@@ -1,83 +1,73 @@
 ---
-title: "“巨弧”风云：改写教科书的重磅发现，还是算法的“脑补”？【深度解读】"
+title: "The Giant Arc Debate: A Textbook-Rewriting Discovery or an Algorithmic Figment?"
 permalink: /blog/giant-arc-debate/
 blog_date: "2025-05-26"
+lang: en
 ---
 
-**标题**：The Giant Arc —— Filament of Figment? （巨弧——虚假的纤维？）
+**Title**: The Giant Arc — Filament or Figment?
 
-**作者**：Till Sawala, Meri Teeriaho
+**Authors**: Till Sawala, Meri Teeriaho
 
-**Arxiv号**：2505.11072
-
----
-
-## 一、重磅发现
-**巨弧**（the Giant Arc）是2022年英国中央兰开夏大学的Alexia M. Lopez，Roger G. Clowes和Gerard M. Williger利用**中间Mg-II吸收体**找到的一个超大尺度结构，红移大约为0.8，**尺度为大约1Gpc**。文章标题为*A Giant Arc on the Sky*(天空中的巨弧），arxiv号为2201.06875。
-
-这是一个相当惊人的发现，因为**这样的超大尺度结构在标准的$\Lambda$CDM宇宙学下是无法形成的**。宇宙学研究的基本假设，宇宙学原理，告诉我们，宇宙在大尺度上是均匀和各向同性的。那么，在多大的尺度上这句话成立呢？在标准的$Λ$CDM宇宙学模型下，我们可以通过定量地计算原初密度扰动怎么在引力的作用下逐渐增长，形成我们见到的大尺度结构。我们得到的理论预测是，**宇宙在$370$Mpc以上基本上是均匀的**（具体的均匀尺度随红移演化，时间越晚，尺度越大）。那么这个$1$Gpc的结构就意味着，标准宇宙学模型很可能有问题，并不能正确描述宇宙中的大尺度结构。
-
-他们是怎么寻找这种结构的呢？简单来说，中间Mg-II吸收体是一些气体云团，当背景明亮的类星体所发出的光经过这些云团时，这些光就被云团中的MgII离子吸收，产生Mg-II吸收线，从而能够在类星体的光谱中“看到”这些云团并测量它们的距离。而这些云团的分布在大尺度上和重子物质、暗物质的分布应该是比较一致的，因此我们可以用它们作为宇宙密度的示踪物，Mg-II吸收体越密集的地方，密度应该就越高。和类星体相比，Mg-II吸收体的优势在于红移测量更准确，因为Mg II是窄吸收线，比起用宽发射线更适合测量红移。基于eBOSS巡天的Mg-II吸收体星表，作者采用了**二度好友**（friends of friends, FoF）方法，也就是说，把给定**链接距离**（linking length）之内吸收体一一连线，然后把所有存在间接连线和直接连线的吸收体视为一组 ，从而把它们分成一组一组的结构。
-
-<figure class="blog-fig"><img src="{{ "/images/blog/giant-arc-debate/01.jpg" | relative_url }}" alt="图1：Lopez等人发现的巨弧在图中央，沿东西方向延伸。灰色轮廓展示的是，经过高斯核平滑化之后，以红移区间$z=0.802 ± 0.060$为中心的Mg II吸收体的切面分布（已去除背景源分布的不均匀性）。深蓝色圆点代表背景源（类星体）。图：Lopez et al. (2022）图1."><figcaption>图1：Lopez等人发现的巨弧在图中央，沿东西方向延伸。灰色轮廓展示的是，经过高斯核平滑化之后，以红移区间$z=0.802 ± 0.060$为中心的Mg II吸收体的切面分布（已去除背景源分布的不均匀性）。深蓝色圆点代表背景源（类星体）。图：Lopez et al. (2022）图1.</figcaption></figure>
-
-“巨弧“的发现是在第一作者Lopez准备她的硕士论文的时候。她的课题正是利用MgII吸收体寻找超大尺度结构。她的导师Clowes让她先在一些存在已知大尺度结构，比如超星系团（super cluster），的区域，看看算法能否找到这些已知结构。结果，Lopez却在把这些天区的吸收体分布做可视化的时候，凭借肉眼在其中发现了“巨弧”。在Clowes的指导下，她进一步在随机分布的点中检验寻找超大尺度结构的算法，发现**和巨弧一样大的结构偶然出现的概率只有0.0003%** 。于是他们聚焦于巨弧，撰写了Lopez的第一篇期刊论文。尽管这不是第一次发现超过宇宙均匀尺度的超大尺度结构，但巨弧是目前所有已发现的此类结构中最大的，因此受到了很多关注。
-
-此后，他们如法炮制，还发现了“大环”等其他的稍小一点的超大尺度结构。
-
-但是，除了利用宇宙学模型做出理论预测，以及寻找巨弧这种超大结构之外，我们还有别的方法来检验宇宙的均匀性。比起寻找个别的结构，一些宇宙学家选择对星系的空间分布做统计。通过计算星系分布的**分形维度**随尺度的变化，天文学家可以从星系样本中测量**宇宙均匀尺度**。多个独立的团队（比如1904.06135）虽然测到的宇宙均匀尺度并不一致，但没有一个是比标准宇宙学模型预测大特别多，以至于与巨弧的发现相一致的。这就使得巨弧的存在不仅是和理论相悖，和其他的观测也存在着不一致。这是在很多相关讨论中鲜有人提及的，但笔者认为这对于理解“巨弧”在宇宙学中的影响而言，是很关键的信息。
-
-
-## 二、皇帝新弧
-在今年3月，Till Sawala（也是今天介绍的文章的第一作者）等人在同一本期刊（皇家天文学会月刊MNRAS）上发表了一篇文章*The emperor’s new arc: gigaparsec patterns abound in a $Λ$CDM universe*（皇帝的新弧：$Λ$CDM宇宙中大量存在Gpc模式，arxiv号：2502.03515）对此做出了评论。他们指出，Lopez和Clowes等人在寻找巨弧的时候，采用了一些缺乏论证的参数选择，尤其是在链接距离的选择上，发现者采取了让巨弧最明显的参数选择。尽管发现者对一些随机分布的样本，采取相同的方法进行结构寻找，并以此来论证巨弧不太可能是随机涨落出来的假象，但他们并未在数值模拟里面进行类似的搜寻。于是，这篇文章的作者在一个模拟体积巨大的流体数值模拟`FLAMINGO-10K`中，构建了和观测中的Mg-II吸收体数据类似的样本，并随后利用发现者所采用的搜寻算法和参数，进行了对大尺度结构的搜寻。
-
-他们发现，在`FLAMINGO`模拟中，像“巨弧”一样的东西到处都是！但同时，这个数值模拟是严格按照宇宙学原理和$\Lambda$CDM宇宙学模型运行的，不可能存在这种真实的超大尺度结构。如图2所示，这些结构包含的星系/吸收体数目($N$)还是总长度($L$)都与巨弧相仿。但是把它们和它们所在的密度场进行对比，可以看到这些类巨弧结构并不与高密度区相关联，也就是说，**它们并不是真正物理的大尺度结构，而更像寻找结构的算法把随机涨落进行了过度解读**。
-
-<figure class="blog-fig"><img src="{{ "/images/blog/giant-arc-debate/02.png" | relative_url }}" alt="图2：FLAMINGO模拟中类似巨弧的结构。中间的巨弧本体，而周围一圈是在FLAMINGO中找到的。背景颜色为平滑化之后的密度涨落。图：Sawala et al. (2025)图1."><figcaption>图2：FLAMINGO模拟中类似巨弧的结构。中间的巨弧本体，而周围一圈是在FLAMINGO中找到的。背景颜色为平滑化之后的密度涨落。图：Sawala et al. (2025)图1.</figcaption></figure>
-
-也就是说，《皇帝的新弧》的作者认为：
-1. 类似巨弧的“模式”在$\Lambda$CDM宇宙中到处都是；
-2. 这样的模式并不意味着真实的大尺度结构，因此不构成对宇宙学原理的挑战。
-为了更直观地展示“巨弧”有多常见，他们绘制了模拟中此类模式的尺度分布：
-
-<figure class="blog-fig"><img src="{{ "/images/blog/giant-arc-debate/03.png" | relative_url }}" alt="图3：FLAMINGO模拟中类似巨弧的结构的尺度分布。上图为概率密度函数，下图为分布函数。两者都被对数正态分布很好地描述，这暗示了它们起源的随机性。灰色条带为“巨弧”尺度，可以看到它处于一个很寻常的位置，并非罕见的。图：Sawala et al. (2025)图2."><figcaption>图3：FLAMINGO模拟中类似巨弧的结构的尺度分布。上图为概率密度函数，下图为分布函数。两者都被对数正态分布很好地描述，这暗示了它们起源的随机性。灰色条带为“巨弧”尺度，可以看到它处于一个很寻常的位置，并非罕见的。图：Sawala et al. (2025)图2.</figcaption></figure>
-
-## 三、数值模拟的真假之间
-
-一个月后的2025年4月，Lopez和Clows在arxiv上贴出了他们的反击文章*Gigaparsec structures are nowhere to be seen in  $Λ$CDM: an enhanced analysis of LSS in FLAMINGO-10K simulations*（Gpc结构在$Λ$CDM中根本不存在：对FLAMINGO-10K模拟的加强分析，arxiv号：2504.14940），“巨弧”的争议从此成为回合制的论战。
-
-这篇文章的主要论点在于，《皇帝的新弧》把他们在观测数据中使用的连接长度用到了模拟数据里，但模拟数据跟观测数据存在一些系统性的不同，使得在模拟数据中寻找时要给连接长度打个折扣。他们指出，连接长度的一个合适的选择是泊松分布下的平均相邻点距离，也就是$\bar{r}\simeq 0.55(1/\rho)^{1/3}$，其中$\rho$是示踪物的数密度。但观测数据受到**红移误差**，**本动速度**以及**背景类星体分布的不均匀性**，因而需要采取更大的连接长度。基于这个连接长度的选择（大约$65$Mpc)，他们用多种结构寻找算法，发现`FLAMINGO`中没有和巨弧相当的结构。而对于观测，他们用背景源分布的方差来量化不均匀性，而把本动速度换算成距离误差来量化本动速度的影响，把这两项加到$65$Mpc上，他们得到$95$Mpc的连接长度，也就是他们一开始文章里的选择。
-
-此外，他们还指出，除了Mg II吸收体之外，相同红移的DESI类星体的分布也支持巨弧的存在性。
-
-## 四、聚焦于连接长度
-
-又过了一个月，在这个月，Sawala这边贴出了他们的回应，也就是今天介绍的这篇文章。这篇文章首先指出，在`FLAMINGO`中的搜寻，**两个团队得到不同结果的主要原因就是连接长度的选择不同**。因为双方采用的代码和数据都是一样的。那么，对于Lopez和Clowes回应文章中对连接长度选择的论证，他们是怎么看的呢？
-
-首先，Sawala和Teeriaho指出，使用泊松分布下的平均最小距离作为连接长度其实是没有理论上的证明的，其实仍然是拍脑袋想的。
-
-其次，背景源的不均匀性造成的是天空平面上的密度错估，而本动速度造成的是视线方向上的密度错估。把这两者结合到一起的时候，应该是用平方和再开方的方式，而不是直接加在一起。
-
-最后，他们认为背景源的不均匀非但不会造成超大尺度结构更难探测，反而容易产生额外的这种结构。他们生成了不同关联长度（covariance length）的高斯随机场来代表背景源的分布，关联长度越大，意味着非均匀性越强。通过一个加权泊松过程，他们从每个高斯随机场的实例生成了代表MgII吸收体的随机点，再从中寻找超大尺度结构。
-
-<figure class="blog-fig"><img src="{{ "/images/blog/giant-arc-debate/04.png" | relative_url }}" alt="图4：结构大小$L_{max}$的概率密度函数和累积分布函数，随不同关联长度的变化。从累积分布函数很容易发现，在大尺度端，背景越不均匀，找到的结构越多。图：今天介绍的文章图2。"><figcaption>图4：结构大小$L_{max}$的概率密度函数和累积分布函数，随不同关联长度的变化。从累积分布函数很容易发现，在大尺度端，背景越不均匀，找到的结构越多。图：今天介绍的文章图2。</figcaption></figure>
-
-如图4所示，他们发现背景越不均匀，也就是关联长度越大，找到的大尺度“模式”就越多。换句话说，考虑到这种效应，我们非但不应该增大连接长度，还应该减少。
-
-## 五、结语
-笔者并非超大尺度结构领域的专家，对双方争论的具体分析选项并不打算做评论。但正如我前面说的，如果我们宇宙中真的有这么大尺度的结构，我们应该早就在宇宙均匀尺度的测量中发现这么一回事了。所以我不太相信“巨弧“是真实的大尺度结构。
-
-我觉得这个论战实际上体现了天文学界的一种比较良性的意见交换。在一月周期的一来一回中，双方争辩的核心问题实际上落到了“连接长度的选取”这么一个技术问题上，足以让熟悉这个方向的其他同行理解“巨弧”争议并且做出自己的判断。Arxiv预印本平台在方便这种争论方面可谓功不可没。这比起哈勃tension问题上SH0ES和CCHP组直接在社交媒体互相人身攻击要好得多。
-
-另一方面，学术期刊MNRAS在保持观点多样性上走得很远，以至于我们更难以根据“文章通过了同行评议“来评判作者是否做了一些难以理解、未在文章中充分论证的事情来得到最终的结果。在理想的情况下，对《天空中的巨弧》中连接长度选择的疑问应该在3年前他们投稿的时候，就被审稿人问出来，而不是在今年才在《皇帝的新弧》的“商榷”文章才问出来。
-
-由于巨弧的红移只有区区$z=0.8$，在DESI的数据中应该很容易通过计算亮红星系（luminous red galaxy）在巨弧附近的过密度来验证它是否属于真实的大尺度结构，从而终结争论。
+**arXiv**: 2505.11072
 
 ---
-##### 本账号“坐镜观天”是一个天文学术、科普公众号，主要发布arxiv最新天文论文的原创解读，翻译英文的学术新闻以及Astrobites科普文章。定位是让有一定天文学背景知识的本科生、研究生能读懂。目标是做中文世界的astrobites。欢迎大家关注！
 
----
-通知大家一个不幸的消息，尽管我们一直遵循微信的创作规范，但腾讯的G点远不是我们正常人类所能揣摩。因为不明原因，我们的账号在5月6日被限制推荐了。这意味着我们会失去平台推荐带来的曝光。我们一直都秉持着做传统媒体的心态，相信靠口耳相传的口碑也能让我们预期的受众了解到我们，所以我们预期此时对我们的长期影响不会很大。但还是希望大家看到感兴趣的文章可以**点点赞，分享到朋友圈**等，**想要稳定地看到我们的更新，可以把我们设为星标**，感谢大家的支持！*这个公告将一直挂到推荐限制被解除*
+## 1. A Headline-Grabbing Discovery
+**The Giant Arc** is an ultra-large-scale structure reported in 2022 by Alexia M. Lopez, Roger G. Clowes, and Gerard M. Williger at the University of Central Lancashire using **intervening Mg II absorbers** at redshift $z &#92;approx 0.8$, spanning **roughly $1&#92;;&#92;mathrm&#123;Gpc&#125;$** (*A Giant Arc on the Sky*, arXiv:2201.06875).
 
+That was a startling claim, because **a coherent structure of this size cannot form under the standard $&#92;Lambda$CDM cosmological model**. A foundational pillar of cosmology—the Cosmological Principle—states that the Universe is homogeneous and isotropic on sufficiently large scales. How large? In standard $&#92;Lambda$CDM, one can quantitatively calculate how primordial density perturbations grow under gravity to form large-scale structure, predicting that **the Universe becomes effectively homogeneous above roughly $370&#92;;&#92;mathrm&#123;Mpc&#125;$** (with the exact homogeneity scale evolving with redshift—larger at later times). A genuine $1&#92;;&#92;mathrm&#123;Gpc&#125;$ structure would therefore signal a serious breakdown in the standard cosmological model.
 
+How did they search for it? Intervening Mg II absorbers are gas clouds along the line of sight to bright background quasars; ionized magnesium absorbs specific wavelengths of quasar light, imprinting narrow Mg II absorption lines in quasar spectra that reveal the clouds' positions and redshifts. Because these clouds trace the underlying distribution of baryons and dark matter on large scales—and narrow absorption lines yield much cleaner redshifts than broad quasar emission lines—they serve as effective density tracers. Using the eBOSS Mg II absorber catalog, the authors applied a **friends-of-friends (FoF)** algorithm: linking any two absorbers closer than a chosen **linking length**, and grouping all directly or indirectly connected absorbers into structures.
 
+<figure class="blog-fig"><img src="{{ "/images/blog/giant-arc-debate/01.jpg" | relative_url }}" alt="Figure 1: The Giant Arc discovered by Lopez et al. (2022), extending east-west across the center."><figcaption>Figure 1: The Giant Arc reported by Lopez et al., stretching east–west across the center. Gray contours show the Gaussian-smoothed distribution of Mg II absorbers centered around $z = 0.802 &#92;pm 0.060$ (normalized for background quasar density). Dark blue dots denote background quasars. (Lopez et al. 2022, Fig. 1.)</figcaption></figure>
+
+The Giant Arc was spotted while lead author Alexia Lopez was working on her master's thesis on finding ultra-large structures with Mg II absorbers. Her advisor Roger Clowes asked her to test the algorithm on sky regions containing known superclusters. While visualizing the absorber distribution, Lopez noticed the arc by eye. Under Clowes's supervision, she tested the algorithm on randomized point distributions and reported that **a structure as large as the Giant Arc has only a $0.0003&#92;%$ probability of arising by chance**. They focused on the Giant Arc for Lopez's first journal paper. Although not the first claimed structure exceeding the homogeneity scale, it was the largest to date and drew widespread attention.
+
+Using the same methodology, the group later reported additional structures such as the "Big Ring."
+
+However, beyond theoretical predictions and hunting for individual giant structures, cosmologists have another way to test homogeneity: statistical measurements of the galaxy distribution as a whole. By measuring how the **fractal dimension** of galaxy distributions varies with scale, astronomers can directly measure the **cosmic homogeneity scale**. While independent teams (e.g., arXiv:1904.06135) obtain slightly different values, none finds a homogeneity scale anywhere near large enough to accommodate the Giant Arc. Thus the Giant Arc conflicts not only with theory, but also with other observational tests of homogeneity—a crucial piece of context rarely highlighted in popular discussions.
+
+## 2. The Emperor's New Arc
+In March 2025, Till Sawala (lead author of the paper reviewed here) and collaborators published a critique in the same journal (MNRAS): *The emperor's new arc: gigaparsec patterns abound in a $&#92;Lambda$CDM universe* (arXiv:2502.03515). They pointed out that Lopez and Clowes made unmotivated parameter choices—especially selecting a linking length that maximized the visual prominence of the Giant Arc. While the discoverers compared against randomized point catalogs, they had not tested the same finder on cosmological simulations. Sawala et al. therefore constructed mock Mg II absorber catalogs from the massive `FLAMINGO-10K` cosmological hydrodynamical simulation and ran the exact same FoF algorithm and parameters.
+
+They found that **"Giant Arc–like" patterns are everywhere in `FLAMINGO`!** Yet `FLAMINGO` strictly obeys the Cosmological Principle and $&#92;Lambda$CDM, so genuine physical gigaparsec structures do not exist in it. As shown in Figure 2, these simulated patterns match the Giant Arc in both member count ($N$) and extent ($L$). Comparing them against the underlying density field reveals that they do not even correlate with high-density regions: **they are not real physical structures, but rather the result of a structure-finding algorithm over-interpreting random fluctuations.**
+
+<figure class="blog-fig"><img src="{{ "/images/blog/giant-arc-debate/02.png" | relative_url }}" alt="Figure 2: Giant Arc–like patterns found in the FLAMINGO simulation surrounding the observed Giant Arc (center)."><figcaption>Figure 2: Giant Arc–like patterns in the FLAMINGO simulation (outer panels) compared with the observed Giant Arc (center). Background shading shows the smoothed density contrast. (Sawala et al. 2025, Fig. 1.)</figcaption></figure>
+
+In short, *The Emperor's New Arc* argued that:
+1. Patterns resembling the Giant Arc are ubiquitous in a standard $&#92;Lambda$CDM universe;
+2. Such patterns do not represent real physical structures and therefore do not challenge the Cosmological Principle.
+
+To illustrate how ordinary the Giant Arc's size is, they plotted the size distribution of such patterns in the simulation:
+
+<figure class="blog-fig"><img src="{{ "/images/blog/giant-arc-debate/03.png" | relative_url }}" alt="Figure 3: Size distribution of Giant Arc–like patterns in FLAMINGO (Sawala et al. 2025, Fig. 2)."><figcaption>Figure 3: Size distribution of Giant Arc–like patterns in the FLAMINGO simulation (top: PDF; bottom: CDF). Both are well fit by a log-normal distribution, suggesting a random origin. The gray band marks the Giant Arc's size—right in the middle of the distribution, hardly unusual. (Sawala et al. 2025, Fig. 2.)</figcaption></figure>
+
+## 3. Back and Forth Over Simulations
+A month later, in April 2025, Lopez and Clowes posted a rebuttal on arXiv: *Gigaparsec structures are nowhere to be seen in $&#92;Lambda$CDM: an enhanced analysis of LSS in FLAMINGO-10K simulations* (arXiv:2504.14940), turning the Giant Arc controversy into a turn-based debate.
+
+Their core argument was that *The Emperor's New Arc* applied the observational linking length directly to simulations, ignoring systematic differences between real data and mocks that should require a smaller linking length in simulations. They argued that a natural baseline linking length is the mean nearest-neighbor distance of a Poisson distribution, $&#92;bar&#123;r&#125; &#92;simeq 0.55 (1/&#92;rho)^&#123;1/3&#125;$ (where $&#92;rho$ is tracer number density), giving roughly $65&#92;;&#92;mathrm&#123;Mpc&#125;$ for the mocks, at which multiple structure finders detect no Giant Arc–scale structures in `FLAMINGO`. For real data, they argued that **redshift errors**, **peculiar velocities**, and **non-uniformity of background quasars** inflate the required linking length; adding the variance of background density and peculiar-velocity distance scatter linearly onto $65&#92;;&#92;mathrm&#123;Mpc&#125;$ yielded their original $95&#92;;&#92;mathrm&#123;Mpc&#125;$ linking length.
+
+They also claimed that the distribution of DESI quasars at the same redshift provides independent support for the Giant Arc.
+
+## 4. Zeroing In on the Linking Length
+One month later, Sawala and Teeriaho posted their reply—the paper featured here. First, they showed that **the sole reason the two teams got opposite results in `FLAMINGO` is the choice of linking length**, as both used the same code and data. They then dismantled each part of Lopez & Clowes's justification for $95&#92;;&#92;mathrm&#123;Mpc&#125;$:
+
+First, using the Poisson mean nearest-neighbor distance as an FoF linking length has no theoretical justification—it is still an ad hoc choice.
+
+Second, background-quasar non-uniformity affects projected density on the sky, whereas peculiar velocities affect distances along the line of sight. Combining two orthogonal effects should be done in quadrature (square root of the sum of squares), not by simple linear addition.
+
+Finally, and most decisively, background non-uniformity does not make ultra-large structures harder to detect—it actually **creates more false structures**. To demonstrate this, Sawala & Teeriaho generated Gaussian random fields with varying correlation lengths to represent increasingly non-uniform background quasar distributions, sampled Mg II absorber positions via a weighted Poisson process, and ran the structure finder.
+
+<figure class="blog-fig"><img src="{{ "/images/blog/giant-arc-debate/04.png" | relative_url }}" alt="Figure 4: PDF and CDF of maximum structure size L_max as a function of background correlation length (Fig. 2 of Sawala & Teeriaho 2025)."><figcaption>Figure 4: PDF and CDF of maximum structure size $L&#95;&#123;&#92;max&#125;$ for different background correlation lengths. From the CDF it is clear that more non-uniform backgrounds produce *more* large-scale structures. (Fig. 2 of the featured paper.)</figcaption></figure>
+
+As Figure 4 shows, greater background non-uniformity (larger correlation length) yields *more* apparent gigaparsec patterns. Accounting for background non-uniformity would therefore call for a *smaller* linking length, not a larger one.
+
+## 5. Closing Thoughts
+I am not a specialist in ultra-large-scale structure and will not adjudicate every technical detail of their debate. Still, as noted earlier, if a genuine $1&#92;;&#92;mathrm&#123;Gpc&#125;$ structure existed in our Universe, homogeneity-scale measurements should already have shown signs of it. I therefore remain skeptical that the Giant Arc is a real physical structure.
+
+That said, this back-and-forth is a healthy example of scientific exchange. Within a monthly cycle of papers, the disagreement distilled cleanly down to a concrete technical question—the choice of linking length—allowing any researcher in the field to inspect the assumptions and draw their own conclusions. arXiv deserves real credit for enabling such transparent discourse, which is far healthier than the personal attacks occasionally seen on social media in the Hubble tension debate.
+
+On the other hand, MNRAS's commitment to pluralism sometimes makes it hard to rely on "it passed peer review" as a guarantee that key methodological choices were thoroughly justified. Ideally, questions about the linking length in *A Giant Arc on the Sky* would have been pressed by referees three years ago rather than surfacing only now in follow-up critiques.
+
+Because the Giant Arc sits at a modest redshift of $z = 0.8$, DESI luminous red galaxy (LRG) data should soon settle the question once and for all by directly measuring whether a genuine matter overdensity exists at its location.

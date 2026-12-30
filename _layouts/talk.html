@@ -3,12 +3,13 @@ layout: default
 ---
 
 {% include base_path %}
+{% assign current_lang = page.lang | default: "en" %}
 
 {% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
   {% include page__hero.html %}
 {% endif %}
 
-{% if page.url != "/" and site.breadcrumbs %}
+{% if page.url != "/" and page.url != "/zh/" and site.breadcrumbs %}
   {% unless paginator %}
     {% include breadcrumbs.html %}
   {% endunless %}
@@ -31,18 +32,20 @@ layout: default
             <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
         {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
+          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {% if current_lang == 'zh' %}日期：{% else %}Date:{% endif %}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{% if current_lang == 'zh' %}{{ page.modified | date: "%Y年%-m月%-d日" }}{% else %}{{ page.modified | date: "%B %d, %Y" }}{% endif %}</time></p>
         {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
+          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {% if current_lang == 'zh' %}日期：{% else %}Date:{% endif %}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{% if current_lang == 'zh' %}{% if page.date_precision == 'month' %}{{ page.date | date: "%Y年%-m月" }}{% else %}{{ page.date | date: "%Y年%-m月%-d日" }}{% endif %}{% else %}{% if page.date_precision == 'month' %}{{ page.date | date: "%B %Y" }}{% else %}{{ page.date | date: "%B %d, %Y" }}{% endif %}{% endif %}</time></p>
         {% endif %}
-        {% if page.talk_type %}<p>{{page.talk_type}} at {{ page.venue }},  {{page.location}} {% endif %}
+        {% if page.type or page.venue or page.location %}
+          <p>{% if page.type %}{{ page.type }}{% endif %}{% if page.venue %}{% if current_lang == 'zh' %} · {{ page.venue }}{% else %} at {{ page.venue }}{% endif %}{% endif %}{% if page.location %}{% if current_lang == 'zh' %}，{{ page.location }}{% else %}, {{ page.location }}{% endif %}{% endif %}</p>
+        {% endif %}
 
         </header>
       {% endunless %}
 
       <section class="page__content" itemprop="text">
         {{ content }}
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{% if current_lang == 'zh' %}直达链接{% else %}{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}{% endif %}</a></div>{% endif %}
       </section>
 
       <footer class="page__meta">
@@ -66,7 +69,7 @@ layout: default
   {% if page.id and page.related and site.related_posts.size > 0 %}
     <div class="page__related">
       {% if site.data.ui-text[site.locale].related_label %}
-        <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
+        <h4 class="page__related-title">{% if current_lang == 'zh' %}相关推荐{% else %}{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}{% endif %}</h4>
       {% endif %}
       <div class="grid__wrapper">
         {% for post in site.related_posts limit:4 %}

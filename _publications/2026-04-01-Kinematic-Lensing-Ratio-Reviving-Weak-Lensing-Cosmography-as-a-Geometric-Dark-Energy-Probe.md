@@ -16,6 +16,6 @@ We introduce the kinematic lensing ratio (KiLeR), a geometric dark-energy probe 
 
 ### Outreach
 
-[引力透镜的千金之药：新的暗能量探针 KiLeR](/blog/kiler/) — Qinxun Li, April 30, 2026 (Chinese-language explainer).
+[A Thousand-Gold Remedy for Weak Lensing: KiLeR, a New Dark Energy Probe](/blog/kiler/) — Qinxun Li, April 30, 2026 ([中文原文](/zh/blog/kiler/)).
 
-> 这篇文章把两种有些年头的弱引力透镜方法，切变比和运动学透镜，结合起来形成了一个新的暗能量探针 KiLeR，论证了它的物理动机、限制能力、工程需求和具体实现路线。
+> This paper combines two long-established weak-lensing techniques—shear ratios and kinematic lensing—into a new geometric dark energy probe, KiLeR, laying out its physical motivation, constraining power, systematic requirements, and observational roadmap.

@@ -1,38 +1,49 @@
 {% include base_path %}
+{% assign current_lang = page.lang | default: "en" %}
 
 {% if page.author and site.data.authors[page.author] %}
   {% assign author = site.data.authors[page.author] %}{% else %}{% assign author = site.author %}
+{% endif %}
+
+{% if current_lang == "zh" %}
+  {% assign display_name = author.name_zh | default: author.name %}
+  {% assign display_bio = author.bio_zh | default: author.bio %}
+  {% assign display_location = author.location_zh | default: author.location %}
+{% else %}
+  {% assign display_name = author.name %}
+  {% assign display_bio = author.bio %}
+  {% assign display_location = author.location %}
 {% endif %}
 
 <div itemscope itemtype="http://schema.org/Person">
 
   <div class="author__avatar">
     {% if author.avatar contains "://" %}
-    	<img src="{{ author.avatar }}" alt="{{ author.name }}">
+      <img src="{{ author.avatar }}" alt="{{ display_name }}">
     {% else %}
-    	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}">
+      <img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ display_name }}">
     {% endif %}
   </div>
 
   <div class="author__content">
-    <h3 class="author__name">{{ author.name }}</h3>
-    {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
+    <h3 class="author__name">{{ display_name }}</h3>
+    {% if display_bio %}<p class="author__bio">{{ display_bio }}</p>{% endif %}
   </div>
 
   <div class="author__urls-wrapper">
-    <button class="btn btn--inverse">Follow</button>
+    <button class="btn btn--inverse">{% if current_lang == "zh" %}联系方式{% else %}Follow{% endif %}</button>
     <ul class="author__urls social-icons">
-      {% if author.location %}
-        <li><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> {{ author.location }}</li>
+      {% if display_location %}
+        <li><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> {{ display_location }}</li>
       {% endif %}
       {% if author.employer %}
         <li><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> {{ author.employer }}</li>
       {% endif %}
       {% if author.uri %}
-        <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].website_label | default: "Website" }}</a></li>
+        <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i> {% if current_lang == "zh" %}个人网站{% else %}{{ site.data.ui-text[site.locale].website_label | default: "Website" }}{% endif %}</a></li>
       {% endif %}
       {% if author.email %}
-        <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].email_label | default: "Email" }}</a></li>
+        <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> {% if current_lang == "zh" %}邮箱{% else %}{{ site.data.ui-text[site.locale].email_label | default: "Email" }}{% endif %}</a></li>
       {% endif %}
       {% if author.keybase %}
         <li><a href="https://keybase.io/{{ author.keybase }}"><i class="fas fa-fw fa-key" aria-hidden="true"></i> Keybase</a></li>
@@ -116,13 +127,13 @@
       {% if author.orcid %}
         <li><a href="{{ author.orcid }}"><i class="ai ai-orcid-square ai-fw"></i> ORCID</a></li>
       {% endif %}
-      <li><a href="{{ base_path }}/files/CV.pdf"><i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i> CV (PDF)</a></li>
+      <li><a href="{{ base_path }}/files/CV.pdf"><i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i> {% if current_lang == "zh" %}简历 (PDF){% else %}CV (PDF){% endif %}</a></li>
       {% if author.impactstory %}
         <li><a href="{{ author.impactstory }}"><i class="ai ai-impactstory ai-fw"></i> Impactstory</a></li>
       {% endif %}
       {% if author.wikipedia %}
         <li><a href="https://en.wikipedia.org/wiki/User:{{ author.wikipedia }}"><i class="fab fa-fw fa-wikipedia-w" aria-hidden="true"></i> Wikipedia</a></li>
-{% endif %}
+      {% endif %}
     </ul>
   </div>
 </div>

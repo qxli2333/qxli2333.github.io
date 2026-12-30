@@ -1,175 +1,164 @@
 ---
-title: "引力透镜的千金之药：新的暗能量探针 KiLeR"
+title: "A Thousand-Gold Remedy for Weak Lensing: KiLeR, a New Dark Energy Probe"
 permalink: /blog/kiler/
 blog_date: "2026-04-30"
+lang: en
 ---
 
-**标题**：Kinematic Lensing Ratio: Reviving Weak Lensing Cosmography as a Geometric Dark Energy Probe
+**Title**: Kinematic Lensing Ratio: Reviving Weak Lensing Cosmography as a Geometric Dark Energy Probe
 
-**作者**：Qinxun Li
+**Author**: Qinxun Li
 
-**单位**：Department of Physics and Astronomy, University of Utah
+**Affiliation**: Department of Physics and Astronomy, University of Utah
 
-**ArXiv**：https://arxiv.org/abs/2604.26015
+**ArXiv**: https://arxiv.org/abs/2604.26015
 
-> 惠子谓庄子曰：“魏王贻我大瓠之种，我树之成而实五石，以盛水浆，其坚不能自举也。剖之以为瓢，则瓠落无所容。非不呺然大也。吾为其无用而掊之。”
-> 庄子曰：“夫子固拙于用大矣。宋人有善为不龟手之药者，世世以洴澼絖为事。客闻之，请买其方百金。聚族而谋曰：‘我世世为洴澼絖，不过数金，今一朝而鬻技百金，请与之。’客得之以说吴王。越有难，吴王使之将，冬与越人水战，大败越人。裂地而封之。能不龟手一也，或以封，或不免于洴澼絖。则所用之异也。今子有五石之瓠，何不虑以为大樽，而浮于江湖，而忧其瓠落无所容？则夫子犹有蓬之心也夫！”
-> ——《庄子·逍遥游》
+> Huizi said to Zhuangzi: "The King of Wei gave me the seed of a huge gourd. I planted it, and when it grew, the fruit held five bushels. I filled it with water, but it wasn't sturdy enough to lift itself. I split it into ladles, and they were too flat and shallow to hold anything. It wasn't that it wasn't impressively large—I smashed it because it was useless."
+>
+> Zhuangzi replied: "You really are clumsy at putting large things to use. A family in Song had a salve that kept hands from chapping in winter, and for generations they used it only to bleach silk in icy water. A traveler heard of it and offered a hundred pieces of gold for the recipe. The family met and said, 'For generations we have bleached silk and never made more than a few gold pieces; today in a single morning we can sell our craft for a hundred. Let's sell it.' The traveler took the recipe to the King of Wu. When Yue attacked, the King put him in command of a winter naval battle against Yue, where he routed the enemy and was rewarded with a fief. The power to keep hands from chapping was the very same—yet one man won a fief while another stayed stuck bleaching silk. The difference lay in how it was used. Now you have a five-bushel gourd; why didn't you think of lashing it into a great float and drifting across rivers and lakes, instead of worrying that it was too flat to hold water? Your mind must still be tangled in underbrush!"
+> — *Zhuangzi, Free and Easy Wandering*
 
-题记的故事讲的是宋国有一户人家，祖传一个能让手在冬天不皲裂的神奇药方。但他们世代只用它来保护双手，以便在寒冷的冬天替人漂洗丝絮，赚取微薄收入。一位外乡人听说后，用百金巨款买下药方，献给吴王。后来越国进犯，吴王派此人领军在冬天与越军水战，凭借药方让士兵手脚不生冻疮，灵活作战，最终大败越军。这位外乡人也因此获封土地。庄子的评价是“所用之异也”，也就是说，一个好工具，如果没有找到自己的用武之地，也不免生尘。
+The parable tells of a family in the state of Song who guarded an heirloom salve that prevented frostbitten hands, yet used it for generations only to earn a meager living washing silk in winter. A traveler bought the formula for a hundred gold pieces, presented it to the King of Wu, and used it to keep soldiers' hands nimble in a winter naval battle—routing Yue and winning a fief. As Zhuangzi observes, "the difference lay in how it was used": even a great tool gathers dust until it finds the right stage.
 
-今天介绍的文章就如同庄子说的那个“买其方百金以说吴王”的说客一样，试图把一个冷门的弱引力透镜测量技术，和一个冷门的宇宙学探针结合起来，重新包装成一个干净、稳健、强大的探测暗能量的“千金之药”。虽然具体能否实现很大程度上还是要看这个“不龟手之药”能不能真的起作用，但这个想法还是非常优雅有趣的。
+The paper introduced here plays the role of that traveler pitching the King of Wu. It pairs an obscure weak-lensing measurement technique with an obscure cosmological probe, repackaging them into a clean, robust, high-precision "thousand-gold remedy" for measuring dark energy. Whether it ultimately works in practice still depends on how well the "anti-chapping salve" performs on real data, but the idea itself is remarkably elegant.
 
-## 测量暗能量
+## Measuring Dark Energy
 
-**自 1998 年 Ia 型超新星揭示宇宙加速膨胀以来，暗能量一直是现代宇宙学中最核心的谜题之一。**暗能量是怎么被提出的呢？我们先从它的观测说起。
+**Ever since Type Ia supernovae revealed cosmic acceleration in 1998, dark energy has stood at the center of modern cosmology.** How was dark energy discovered in the first place? It starts with measuring distances.
 
-如果我们知道一个天体的真实发光功率，又测到了它在地球上看起来有多亮，就可以推断它的距离。Ia 型超新星在这里扮演的是“可标准化标准烛光”的角色。它们并非流水线生产零公差的完美标准量器，光度的弥散并不小。我们实际上是通过测量光变曲线形状、颜色等参数，利用这些参数与光度之间的经验关系进行标准化。当时两个团队对高红移超新星的独立搜寻和分析，都发现这些遥远宇宙中的超新星比减速膨胀宇宙所预期的更暗，也就是距离更远。
+If we know an object's intrinsic luminosity and measure how bright it appears from Earth, we can infer its distance. Type Ia supernovae serve as "standardizable candles." They are not factory-stamped identical bulbs—their raw luminosities show substantial scatter—but by measuring light-curve shape and color and applying empirical relations, we can standardize them. Two independent teams searching for high-redshift supernovae both found that distant supernovae were fainter—and thus farther away—than expected in a decelerating universe.
 
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/perlmutter3-768x563.jpg" | relative_url }}" alt="Independent 1998 discovery of cosmic acceleration by the Supernova Cosmology Project (SCP) and High-Z Supernova Search Team (HZSNS), plotting distance modulus versus redshift. Credit: Physics Today 56, 4, 53 (2003)"><figcaption>Independent 1998 discovery of cosmic acceleration by the Supernova Cosmology Project (SCP) and High-Z Supernova Search Team (HZSNS), plotting magnitude (distance modulus) against redshift. Credit: Physics Today 56, 4, 53 (2003)</figcaption></figure>
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/perlmutter3-768x563.jpg" | relative_url }}" alt="超新星宇宙学计划（SCP）和高红移超新星搜索（HZSNS）两个团队在1998年独立发现宇宙加速膨胀的结果，横轴为红移，纵轴为星等（距离模数）。Credit: Physics Today 56, 4, 53 (2003)"><figcaption>超新星宇宙学计划（SCP）和高红移超新星搜索（HZSNS）两个团队在1998年独立发现宇宙加速膨胀的结果，横轴为红移，纵轴为星等（距离模数）。Credit: Physics Today 56, 4, 53 (2003)</figcaption></figure>
-
-
-这件事之所以直接指向宇宙学，是因为在均匀各向同性宇宙中，距离不是一个孤立的几何量，而是膨胀历史的积分结果。我们把宇宙在不同时期的膨胀率（哈勃参数$H(z)$）叫做宇宙膨胀历史，它是由宇宙中各种成分的能量密度随时间演化决定的。如果宇宙只含普通物质和暗物质，膨胀就会在引力作用下逐渐减速，
+This observation speaks directly to cosmology because in a homogeneous, isotropic universe, distance is not an isolated geometric number—it is an integral over the expansion history. The expansion rate at different epochs, the Hubble parameter $H(z)$, is governed by how the energy densities of cosmic components evolve over time. In a universe containing only ordinary matter and dark matter, gravity slows the expansion down:
 
 $$
 H(z) = H_0 \sqrt{\Omega_m (1+z)^3 + (1-\Omega_m) (1+z)^2}\ge H_0,
 $$
 
-给定宇宙组分和广义相对论，哈勃参数 $H(z)$ 决定了光从红移 $z$ 传播到今天所经历的共动距离 $&#92;chi(z)$：
+Given the cosmic inventory and general relativity, $H(z)$ determines the comoving distance $&#92;chi(z)$ traveled by light from redshift $z$ to today:
 
 $$
 \chi(z) = c \int_0^z \frac{dz'}{H(z')}
 $$
 
-而角直径距离 $D&#95;A(z)$ 和光度距离 $D&#95;L(z)$ 又分别决定了一个标准尺看起来有多大、一个标准烛光看起来有多亮，它们都由共动距离给出：
+Both the angular diameter distance $D&#95;A(z)$ (how large a standard ruler looks) and the luminosity distance $D&#95;L(z)$ (how bright a standard candle looks) follow directly from $&#92;chi(z)$:
 
 $$
 D_A(z) = \frac{\chi(z)}{1+z}, \qquad D_L(z) = (1+z)\chi(z)
 $$
 
-观测得到的距离-红移关系，直接反映了宇宙膨胀历史的积分结果。我们要么修改引力理论，要么引入一种具有足够负压的成分（暗能量），使得$(1-&#92;Omega&#95;m)$项的红移演化不同于曲率的$(1+z)^2$。我们进一步求解弗里德曼方程，会发现这要求$w=p/&#92;rho&#60;-1/3$，也就是说，如果我们相信广义相对论能够描述宇宙尺度的物理，那么宇宙中必须有一种成分具有负的压强，于是我们把它叫做暗能量，它的状态方程参数 $w$ 定义为压强与能量密度之比。于是，我们可以把膨胀历史写成
+An observed distance–redshift relation therefore directly probes the integral of the expansion history. To explain acceleration, we must either modify gravity or introduce a component with sufficiently negative pressure (dark energy) whose density evolves differently from curvature's $(1+z)^2$. Solving the Friedmann equations shows this requires $w = p/&#92;rho &#60; -1/3$, where the equation-of-state parameter $w$ is the ratio of pressure to energy density. The expansion history then becomes:
 
 $$
 H(z) = H_0 \sqrt{\Omega_m (1+z)^3 + (1-\Omega_m) \exp\left(3\int_0^z \frac{1+w(z')}{1+z'} dz'\right)}.
 $$
 
-暗能量的状态方程 $w(z)$ 改变 $H(z)$，也就改变了这些距离-红移关系。时至今日，我们对暗能量的本质仍然缺乏理解。最简单的暗能量模型是宇宙学常数 $&#92;Lambda$，它的能量密度不随宇宙膨胀稀释，状态方程参数 $w=-1$，或者说压强$p$ 与能量密度 $&#92;rho$ 之间满足 $p=-&#92;rho$。**我们研究暗能量的方法归根结底只有两种，即**
-1. 通过距离-红移关系或者时间-红移关系来测量宇宙膨胀历史$H(z)$的积分；
-2. 通过膨胀历史对宇宙扰动/大尺度结构增长的调制，测量宇宙大尺度结构的生长历史，来间接约束膨胀历史和暗能量。
+Changing $w(z)$ alters $H(z)$ and hence the distance–redshift relation. Yet we still do not understand what dark energy is. The simplest model is a cosmological constant $&#92;Lambda$, whose energy density does not dilute as space expands, corresponding to $w = -1$ ($p = -&#92;rho$). **Ultimately, there are only two ways to study dark energy:**
+1. Measuring the integral of the expansion history $H(z)$ through distance–redshift or time–redshift relations;
+2. Measuring how expansion modulates the growth of cosmic perturbations and large-scale structure, indirectly constraining $H(z)$ and dark energy.
 
-其中，像 Ia 超新星和**重子声学振荡（BAO）**都属于前一种，而**宇宙微波背景辐射（CMB）**和**弱引力透镜（WL）**则同时包含了两方面的信息。**我们把前一种方法叫做几何探针，因为距离测量相当于在测量宇宙时空流形的几何结构。**
+Type Ia supernovae and **baryon acoustic oscillations (BAO)** belong to the first category, while the **cosmic microwave background (CMB)** and **weak gravitational lensing (WL)** encode both. **The first class are called geometric probes, because distance measurements directly map the geometry of spacetime.**
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/bao_cmb.jpg" | relative_url }}" alt="BAO与CMB声学峰同源，只是同一个结构在不同时期的快照，我们可以用不同的方式测量它们。Credit: E.M. Huff, the SDSS-III team, and the South Pole Telescope team. Graphic by Zosia Rostomian"><figcaption>BAO与CMB声学峰同源，只是同一个结构在不同时期的快照，我们可以用不同的方式测量它们。Credit: E.M. Huff, the SDSS-III team, and the South Pole Telescope team. Graphic by Zosia Rostomian</figcaption></figure>
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/bao_cmb.jpg" | relative_url }}" alt="BAO and CMB acoustic peaks share the same physical origin—snapshots of the same sound waves at different epochs. Credit: E.M. Huff, the SDSS-III team, and the South Pole Telescope team. Graphic by Zosia Rostomian"><figcaption>BAO and CMB acoustic peaks share the same physical origin, offering snapshots of the same acoustic waves at different epochs. Credit: E.M. Huff, the SDSS-III team, and the South Pole Telescope team. Graphic by Zosia Rostomian</figcaption></figure>
 
+Geometric probes are conceptually clean, and their distance–redshift predictions are straightforward to compute for any cosmological model. Beyond supernovae, we also have the CMB acoustic peaks and BAO—two geometric probes with the same physical origin. The CMB is a snapshot of the universe at ~380,000 years old, when photons decoupled from baryons. Its temperature fluctuations exhibit prominent acoustic peaks driven by sound waves propagating in the early photon–baryon fluid. That same acoustic feature is frozen into the distribution of baryons as BAO, leaving a ~150 Mpc comoving standard ruler in galaxy clustering. Measuring its angular size on the sky and radial span along the line of sight constrains $D&#95;A(z)$ and $H(z)$, respectively. Combining these three geometric probes tightly constrains cosmic expansion.
 
-几何探针的思路比较好理解，距离-红移关系也可以很容易地从各种宇宙学模型中计算出来。在宇宙加速膨胀被发现以来，除了超新星这个最初的几何探针，我们还得到了 CMB 的声学峰和 BAO 这两个物理本质上相同的几何探针。CMB 是宇宙年龄约 38 万年时留下的背景辐射，给我们留下了光子和重子物质最初分离时的一张“宇宙快照”。对 CMB 的温度涨落进行测量，我们可以看到一个明显的振荡特征，这就是声学峰，是早期宇宙中声波（机械波）在光子-重子流体中传播的结果。而这个声学峰特征除了在 CMB 光子上可见，也可以在重子物质的分布中看到，这就是 BAO。它们在星系分布中留下了一个大约 150 Mpc 的共动标准尺。我们通过测量这个标准尺在天空上的角向投影和红移方向上的投影，就可以分别约束角直径距离 $D&#95;A(z)$ 和哈勃膨胀率 $H(z)$。结合这三个几何探针，我们就可以对宇宙的膨胀历史做出很好的限制。
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/Act_cmb_acoustic_peaks.png" | relative_url }}" alt="Imprints of CMB acoustic peaks in Planck and ACT temperature and polarization maps across 4°×4° patches. Credit: Naess/ACT Collaboration et al. (2025), The Atacama Cosmology Telescope: DR6 maps"><figcaption>Imprints of CMB acoustic peaks in Planck and Atacama Cosmology Telescope (ACT) temperature and polarization maps (each panel covers 4°×4°). Credit: Naess/ACT Collaboration et al. (2025), The Atacama Cosmology Telescope: DR6 maps</figcaption></figure>
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/Act_cmb_acoustic_peaks.png" | relative_url }}" alt="CMB声学峰特征在Planck卫星和阿塔卡马宇宙学望远镜（ACT）的温度和偏振天图上留下的痕迹，每个子图对应4°x4°的天空区域。从左往右分别是温度和不同的偏振分量。Credit: Naess/ACT Collaboration et al. (2025), The Atacama Cosmology Telescope: DR6 maps"><figcaption>CMB声学峰特征在Planck卫星和阿塔卡马宇宙学望远镜（ACT）的温度和偏振天图上留下的痕迹，每个子图对应4°x4°的天空区域。从左往右分别是温度和不同的偏振分量。Credit: Naess/ACT Collaboration et al. (2025), The Atacama Cosmology Telescope: DR6 maps</figcaption></figure>
+The CMB provides far more than an angular ruler. Its peak heights and damping tail pin down the baryon density, cold dark matter density, and primordial perturbation spectrum—parameters that, within a given cosmological model, predict the physical size of the sound horizon. Thus the CMB serves both as a high-redshift geometric anchor and as an early-universe boundary condition. The success of $&#92;Lambda$CDM rests largely on its ability to simultaneously fit late-time supernovae and BAO while matching every distinct physical feature of the CMB.
 
+## DESI Results: Is Dark Energy Evolving?
 
-CMB 除了声学峰的角尺度之外，还提供了多得多的信息。它的峰高和阻尼尾约束了重子密度、冷暗物质密度、初始扰动谱等参数；在给定宇宙学模型的情况下，这些参数足以预言声速峰的大小。因此，CMB 不仅是一个高红移的几何锚点，也是一个早期宇宙物理的边界条件。包含宇宙学常数 $&#92;Lambda$ 和冷暗物质的 $&#92;Lambda$CDM 标准模型的成功，很大程度上就是因为它能同时解释晚期宇宙的超新星、BAO 等几何探针，同时又能协调一致地解释 CMB 在各种差异巨大的物理机制下产生的不同特征。
-
-## DESI 结果：暗能量在演化？
-
-虽然$&#92;Lambda$CDM 模型在解释现有数据方面表现出色，但我们仍然没有理由完全排除暗能量的状态方程 $w$ 随时间演化的可能性。常见的替代暗能量模型包括动态标量场（如 quintessence）、修正引力理论、宇宙学常数与其他成分的相互作用等。其中标量场理论是粒子物理学家比较喜欢的，因为它们既足够简单，可以用现有的场论工具进行计算，又足够灵活，可以产生各种各样的演化行为。我们用来检验暗能量演化属性的最常见的参数化模型，**Chevallier-Polarski-Linder（CPL）**参数化，就是基于标量场理论的动机得到的。它把状态方程参数 $w$ 写成一个线性函数：
+Even though $&#92;Lambda$CDM has performed remarkably well, there is no reason to rule out a time-varying dark energy equation of state $w(z)$. Common alternatives include dynamical scalar fields (such as quintessence), modified gravity, and interacting dark energy. Particle theorists favor scalar fields because they are tractable with standard field-theory tools yet flexible enough to generate rich dynamics. The standard phenomenological test—the **Chevallier–Polarski–Linder (CPL)** parameterization—is motivated by scalar fields and writes $w$ as a linear function of the scale factor $a$:
 
 $$
 w(a)=w_0+w_a(1-a),
 $$
 
-其中 $a$ 是宇宙尺度因子。如果 $w&#95;0=-1$ 且 $w&#95;a=0$，就回到宇宙学常数。这个参数化并不是某个具体暗能量理论的唯一预言，但是各类标量场模型的精确解通常在 $w&#95;0$-$w&#95;a$ 平面上占据一个有限的区域，因此这个参数化可以用来检验一大类动态暗能量模型。
+Setting $w&#95;0 = -1$ and $w&#95;a = 0$ recovers a cosmological constant. While CPL is not the exact prediction of any single microphysical theory, exact solutions of broad classes of scalar-field models occupy well-defined regions in the $w&#95;0$–$w&#95;a$ plane, making it a useful testbed for dynamical dark energy.
 
-从$&#92;Lambda$CDM 被确立的 1998 年到 Planck 卫星公开数据发布的 2018 年，这 20 年间的观测数据一直都非常支持$w=-1$，包括各种几何探针与 CMB 结合的结果。但是，最近 DESI 的 BAO 测量开始暗示一个不一样的范式。DESI 是 SDSS 之后的第四代大规模光谱巡天，主要科学目标是通过采集大量星系的光谱，测绘他们的三维分布，从中提取 BAO 信号来约束宇宙膨胀历史。在上个月，DESI 完成了它计划的 5 年巡天，一共获得了 3400 万条星系和类星体光谱。
+From 1998 through the 2018 Planck release, two decades of data consistently favored $w = -1$. Recently, however, BAO measurements from DESI have hinted at a different picture. As the Stage-IV successor to SDSS, DESI maps the 3D distribution of galaxies to extract BAO and trace cosmic expansion. Last month, DESI completed its planned 5-year survey, collecting 34 million galaxy and quasar spectra.
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/DESI-Y5-butterfly-cool-web.jpg" | relative_url }}" alt="DESI的星系光锥图，展示了它所测量的宇宙大尺度结构。不同的颜色代表了不同类型的星系。Credit: Claire Lamman/DESI Collaboration"><figcaption>DESI的星系光锥图，展示了它所测量的宇宙大尺度结构。不同的颜色代表了不同类型的星系。Credit: Claire Lamman/DESI Collaboration</figcaption></figure>
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/DESI-Y5-butterfly-cool-web.jpg" | relative_url }}" alt="DESI galaxy light-cone map showing large-scale cosmic structure across different galaxy target classes. Credit: Claire Lamman/DESI Collaboration"><figcaption>DESI galaxy light-cone map showing large-scale cosmic structure, with colors indicating different galaxy classes. Credit: Claire Lamman/DESI Collaboration</figcaption></figure>
 
+While the full 5-year BAO analysis is just getting underway, earlier Year-1 and Year-3 (DR2) analyses already revealed intriguing trends. Compared against Planck $&#92;Lambda$CDM predictions, DESI DR2 BAO distances below $z &#92;approx 1$ are slightly closer than expected, with the offset growing toward lower redshift—preferring a positive slope in the distance–redshift residual:
 
-虽然完整 5 年数据的 BAO 分析才刚刚开始，早先时候基于第一年数据和前三年数据的分析已经揭示了很有意思的迹象。当我们把 DESI DR2 的 BAO 测量结果与$&#92;Lambda$CDM 模型的预言进行比较时，我们发现在红移 1 以下，BAO 测量的距离比预期更近，并且这种偏离在红移越低的情况下越严重，倾向一个正的距离-红移关系斜率：
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/hubble_diagram.png" | relative_url }}" alt="Distance-redshift residuals comparing DESI DR2 BAO with multiple Type Ia supernova compilations. Credit: Qinxun Li/Arnaud de Matti/DESI Collaboration"><figcaption>Distance–redshift relation comparing DESI DR2 BAO with different Type Ia supernova compilations. Credit: Qinxun Li/Arnaud de Matti/DESI Collaboration</figcaption></figure>
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/hubble_diagram.png" | relative_url }}" alt="DESI DR2 BAO与不同超新星数据汇编的距离-红移关系。Credit: Qinxun Li/Arnaud de Matti/DESI Collaboration"><figcaption>DESI DR2 BAO与不同超新星数据汇编的距离-红移关系。Credit: Qinxun Li/Arnaud de Matti/DESI Collaboration</figcaption></figure>
+On its own, that BAO offset can still be accommodated within $&#92;Lambda$CDM simply by lowering $&#92;Omega&#95;m$ slightly relative to the CMB. Once supernovae are added, however, they pull in the opposite direction—preferring a negative slope whose deviation from $&#92;Lambda$CDM grows toward higher redshift. **Taken together, neither $&#92;Lambda$CDM nor even a constant $w &#92;neq -1$ can fit both trends; only allowing both $w&#95;0$ and $w&#95;a$ to depart from $&#92;Lambda$CDM reconciles the datasets.** Statistically, combining DESI DR2 BAO with CMB and supernovae yields a roughly $3&#92;text&#123;–&#125;4&#92;sigma$ preference for evolving dark energy.
 
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/DR2-w0waCDM_DESICMBSNe-600x498.png" | relative_url }}" alt="Joint constraints on w0 and wa from DESI DR2 BAO, CMB, and supernovae showing a 3-4 sigma hint of evolving dark energy. Credit: Cristhian Garcia-Quintero/DESI Collaboration"><figcaption>Joint DESI DR2 BAO, CMB, and supernova constraints showing a ~3–4$&#92;sigma$ hint of evolving dark energy. Credit: Cristhian Garcia-Quintero/DESI Collaboration</figcaption></figure>
 
-这样的偏离还是可以用$&#92;Lambda$CDM 的参数调整来解释的，这仅仅意味着一个比 CMB 测量稍低的$&#92;Omega&#95;m$。但是，如果我们把超新星的数据放到一起看，那么我们会发现超新星数据有一种相反的趋势——它们偏好一个负的斜率，也就是红移越大，相对于$&#92;Lambda$CDM 的偏离越大。**把这两种趋势放在一起看，那么不但$&#92;Lambda$CDM不能解释，即便允许$w$作为常数偏离$-1$，也完全无法解释。只有允许$w&#95;0$和$w&#95;a$同时偏离$&#92;Lambda$CDM假设，才能拟合上数据。**用统计的语言说，DESI DR2 BAO 与 CMB、超新星等数据联合分析时，给出了约 $3-4&#92;sigma$ 的暗能量演化迹象。
+That does not mean evolving dark energy has been discovered. Uncomfortably for cosmologists, the significance depends noticeably on which supernova compilation is used—not only in error bars, but also in best-fit parameters—even though the three major compilations share more than half of their underlying raw supernovae, differing mainly in photometric calibration, light-curve fitting, standardization, systematic error modeling, and inference choices. In other words, the spread reflects supernova systematics.
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/DR2-w0waCDM_DESICMBSNe-600x498.png" | relative_url }}" alt="DESI DR2 BAO与 CMB、超新星等数据联合分析时，给出的约 $3-4\sigma$ 的暗能量演化迹象。Credit: Cristhian Garcia-Quintero/DESI Collaboration"><figcaption>DESI DR2 BAO与 CMB、超新星等数据联合分析时，给出的约 $3-4\sigma$ 的暗能量演化迹象。Credit: Cristhian Garcia-Quintero/DESI Collaboration</figcaption></figure>
+Equally troubling to theorists is that the data point toward **phantom crossing**—crossing the $w = -1$ divide. In a single canonical scalar field, $w$ stays either in the **quintessence** regime ($w &#62; -1$) or the **phantom** regime ($w &#60; -1$), without naturally crossing from one to the other. Achieving phantom crossing typically requires multi-field interactions, non-minimal coupling, or stepping outside scalar fields into modified gravity.
 
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/DR2-extended-DE-600x361.png" | relative_url }}" alt="Non-parametric Gaussian-process reconstruction of dark energy evolution supporting phantom crossing. Credit: Kushal Lodha/DESI Collaboration"><figcaption>Non-parametric Gaussian-process reconstruction of the dark energy evolution history, also supporting phantom crossing. Credit: Kushal Lodha/DESI Collaboration</figcaption></figure>
 
-这并不意味着“暗能量演化已经被发现”。让宇宙学家不那么舒服的是，当前信号对于具体选择哪个超新星数据汇编是有明显的依赖的，不仅误差水平不同，最佳拟合的参数也不同——而这三个数据汇编有超过一半的原始数据是完全一样的，只是具体的测光标定、光变曲线拟合、超新星标准化、系统误差评估和参数推断模型等宇宙学分析选项不同。换句话说，这个差异实际上体现了超新星作为宇宙学探针的系统误差。
+Faced with this discomfort, many cosmologists have chosen to set supernovae aside and build models aimed purely at the CMB–BAO tension—invoking nonzero spatial curvature, dark-sector interactions, decaying dark matter, CMB reionization optical-depth systematics, early dark energy, or black holes as dark energy. Diverse as their motivations are, they share a common strategy: exploiting parameter degeneracies in primary CMB anisotropies or inserting new physics between $z = 1100$ and $z = 2$ to avoid evolving dark energy, or at least phantom crossing.
 
-另一个让唯象学家和理论学家对这个结果心存疑虑的是，它指向了一个标量场理论无法自然地产生的演化行为，即**幽灵穿越（phantom crossing）**。在单标量场模型中，状态方程参数 $w$ 通常只能要么处于$w&#62;-1$的**精质（quintessence）**区域，要么处于$w&#60;-1$的**幽灵（phantom）**区域，而无法自然地从一个区域过渡到另一个区域。要产生跨越$w=-1$的幽灵穿越行为，通常需要引入更复杂的模型，比如多标量场相互作用，非最小耦合或者干脆抛弃标量场的框架，用修改引力构造。
+**Pretending supernovae do not exist is not a sustainable strategy.** Cosmology has already spent years sidelining the local distance ladder in the Hubble tension debate, and ignoring uncomfortable data only stalls progress. Supernova cosmologists have also responded: in two independent reanalyses addressing different systematics by the **Dark Energy Survey (DES)** and **Supernova Cosmology Project (SCP)** teams, the three compilations moved into closer agreement, clustering just above $3&#92;sigma$ from $&#92;Lambda$CDM. Yet the two reanalyses shifted Pantheon+ in opposite directions—DES revised photometric calibration (lowering $&#92;Omega&#95;m$) while SCP homogenized host-galaxy stellar masses (raising $&#92;Omega&#95;m$), roughly canceling by eye, though nobody has yet run both updates together. Moreover, both are reanalyses of already unblinded data, making it hard to know how fully re-blinding eliminates confirmation bias—even as a non-specialist, I can estimate the sign and size of the cosmological shift just from the magnitude calibration change. Supernova systematics are far from settled and will only grow more demanding with next-generation datasets.
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/DR2-extended-DE-600x361.png" | relative_url }}" alt="基于高斯过程的非参数暗能量演化历史重构也支持幽灵穿越的出现。Credit: Kushal Lodha/DESI Collaboration"><figcaption>基于高斯过程的非参数暗能量演化历史重构也支持幽灵穿越的出现。Credit: Kushal Lodha/DESI Collaboration</figcaption></figure>
+Nor are BAO and the CMB immune to limits. As an early-universe snapshot, the CMB is largely insensitive to late-time dark energy; aside from the acoustic angle, its main role is pinning down $&#92;Omega&#95;m h^2$ and $&#92;Omega&#95;b h^2$ to calibrate BAO. BAO has very clean systematics, but its 150 Mpc physical scale means there are only so many BAO modes available at low redshift—where dark energy dominates—so low-$z$ BAO measurements are already approaching the **cosmic variance** limit.
 
+Where, then, does the future of dark energy measurement lie? Reaching the precision needed to distinguish dynamical dark energy models requires **new geometric probes**—independent, cross-checkable, and subject to different systematic pathways. **An ideal new probe should measure the distance–redshift relation directly while minimizing dependence on baryonic physics and empirical calibrations.** The paper discussed here looks to weak gravitational lensing to revive exactly such a geometric probe.
 
-面对这个问题，很多宇宙学家的选择是假装超新星数据不存在，去构造能解释 CMB 和 BAO 数据之间差异的模型。他们提出的方案包括非零空间曲率的$&#92;Lambda$CDM、暗能量与暗物质的相互作用、暗物质在高红移衰变成暗辐射、CMB 的再电离光深测量系统误差、早期暗能量、黑洞就是暗能量等等，虽然从理论动机上五花八门，但它们的共同点在于，要么是在 CMB 主要各向异性对$&#92;Lambda$CDM 的限制中寻找参数简并关系，要么是在$z=1100$和$z=2$之间塞进一个可以修改宇宙膨胀历史的新机制，从而避免引入暗能量的演化，或者至少避免幽灵穿越。
+## Weak Lensing: An Imperfect Dark Energy Probe
 
-**我不认为假装超新星不存在是一种可持续的策略**，尽管宇宙学界在 Hubble Tension 问题上已经假装距离阶梯不存在好多年了，但是因为结果不合预期就不去面对数据，最终只会让我们对宇宙的理解停滞不前。如果拿不同数据集之间的不一致作为理由的话，超新星宇宙学家也做出了他们的回答：在由**暗能量巡天（DES）**团队和**超新星宇宙学计划（SCP）**团队独立进行的两项针对不同问题的分析中，三个超新星数据汇编的最佳拟合结果变得更加一致，并且与$&#92;Lambda$CDM 的偏离都集中在$3&#92;sigma$多一点的水平上。但是，值得注意的是，两项分析对 Pantheon+数据集修改的方向是相反的：DES 团队分析是对测光定标的修改，而 SCP 团队分析则是对宿主星系恒星质量的统一重新标定，这两者一个减小了$&#92;Omega&#95;m$，一个增加了$&#92;Omega&#95;m$，初步估计幅度差不多抵消，只是没有人把这两个修改放到一块重新跑宇宙学限制。另一方面，这些分析的修改本质上都是对已经揭盲的数据集进行重分析，这种情况下，我们很难评估分析团队对数据重新盲化到底在多大程度上能避免分析选择上的确认偏误——就连笔者这个超新星宇宙学外行，都能从测光标定中的星等变化幅度猜出宇宙学分析结果的变化方向和幅度。总之，超新星的系统误差问题很难说已经被彻底解决，在下一代巡天的更大数据集面前，恐怕问题还会变得更加棘手。
+Weak gravitational lensing (WL) rests directly on general relativity: mass curves spacetime, bending light rays from distant background galaxies as they pass foreground galaxies, clusters, and large-scale structure. In strong gravitational fields, this produces multiple images and Einstein rings; in the weak-field regime, it induces subtle **magnification** and **tangential shear**, distorting background galaxy shapes by roughly 1%.
 
-除了超新星的问题，BAO 和 CMB 这另外两根支柱也有各自的问题。CMB 的问题在于它作为一个早期宇宙的快照，本质上不怎么受到暗能量的影响，除了声学峰尺度之外，其他特征更多的是给我们提供了其他宇宙学参数的测量，尤其是$&#92;Omega&#95;mh^2$和$&#92;Omega&#95;bh^2$，从而允许对 BAO 进行标定。BAO 的测量系统误差虽然很小，但是它是一个尺度很大的结构，足足$150$ Mpc，使得低红移的宇宙里就没有多少 BAO，我们对它进行测量的精度极限会受到可以测量的 BAO 数量的限制，也就是所谓的**宇宙方差（cosmic variance）**。而暗能量偏偏在低红移的宇宙里影响最大，所以 BAO 能给我们的最好测量很快就会接近宇宙方差极限，很难再继续提高精度了。
+What weak lensing lacks in per-galaxy signal strength, it makes up for in ubiquity. Strong lensing happens only in the densest cores of galaxies or near compact objects, whereas weak lensing affects light from every distant galaxy along its path to our telescopes. By averaging statistically over huge numbers of galaxies, we can pull the coherent lensing signal out of noise and map dark matter halos and large-scale structure.
 
-那么暗能量测量的未来在何方？我们真的能把暗能量测量推进到足以区分不同动态暗能量模型，甚至谈论暗能量本质的程度吗？我认为是可以的，但要实现这个目标，我们需要新的几何探针，独立、可交叉检验、系统误差路径不同的几何探针。**理想的新探针应该直接测量距离-红移关系，又尽量少依赖重子物理过程和经验校准。**这篇论文的出发点，正是在弱引力透镜中重新寻找这样一种几何测量。
+In practice, we model galaxies as ellipses and measure their **ellipticity**. A galaxy's intrinsic ellipticity is typically a few tenths, while weak lensing shear is ~1% or smaller. Traditional weak lensing therefore cannot measure shear on a single galaxy; instead, it averages over many background galaxies assuming their intrinsic orientations are random, so intrinsic shapes average to zero and the coherent residual gives the lensing shear.
 
-## 弱引力透镜：不理想的暗能量探针
+Weak lensing has two primary observables. **Cosmic shear** measures shape correlations across the sky to probe the cumulative lensing of all intervening large-scale structure. **Galaxy–galaxy lensing** selects foreground galaxies or clusters as lenses and measures the tangential shear of background sources around them, probing the mean foreground mass profile—or, combined with **galaxy clustering**, jointly constraining the galaxy–halo connection and cosmology. Putting all three two-point functions together—galaxy–galaxy lensing, galaxy clustering, and cosmic shear—forms today's standard **3×2pt** analysis framework.
 
-弱引力透镜（Weak Lensing, WL）的基本物理来自广义相对论：质量弯曲时空，光线沿弯曲时空中的测地线传播。当遥远背景星系的光经过前景星系、星系团或大尺度结构附近时，光路会发生微小偏折。在引力场很强的区域，也就是强引力透镜中，这种偏折可以产生多重像和爱因斯坦环；引力场很弱的情况下，我们可以用弱场近似来计算，得到的是弱引力透镜，体现为对背景星系的整体**放大（magnification）**和微小的**切向形变（tangential shear）**，程度大概是星系本身形状的百分之一量级。
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/3x2pts.jpg" | relative_url }}" alt="Schematic of the weak lensing 3x2pt cosmological analysis framework. Credit: Jessie Muir"><figcaption>Schematic of the weak lensing 3×2pt framework. Credit: Jessie Muir</figcaption></figure>
 
-虽然效应微弱，但是弱引力透镜也有优势：强引力场区域很小，一个星系往往只有最中央的密度足够高，或者得靠尺度更小的天体，比如黑洞，才能产生强透镜现象；而弱引力场则到处都是。每个遥远的星系发出的光，在传播到地球被望远镜接收之前，都必然受到传播路线上各种各样的天体的引力扰动。也就是说，虽然这个效应微弱，但是我们可以对大量的星系进行统计分析来把它从巨大的噪声里提取出来，并且得到的信号可以告诉我们那些引力场没那么强的结构的引力场信息，其中就包括暗物质晕和宇宙大尺度结构。
-
-具体而言，在弱透镜的测量中，我们把星系当成一个个椭圆，测量它们的**椭率（ellipticity）**。星系的典型本征椭率是几十个百分点，而弱透镜切变常常只有百分之一量级，甚至更小。所以传统弱透镜并不是在单个星系上测量切变，而是依赖统计平均：如果大量背景星系在没有透镜时取向随机，那么平均本征椭率应当接近零；而引力透镜引起的额外椭率会有特定的方向，我在这个方向上进行平均，随机噪声互相抵消，残留的相干椭率就可以解释为透镜切变。
-
-弱透镜有两种常见用法。一种是**宇宙切变（cosmic shear）**：不指定某个前景透镜，而是统计整个天空上背景星系形状之间的相关函数，测量所有前景大尺度结构造成的累积透镜效应。另一种是**星系-星系透镜（galaxy-galaxy lensing）**：选定一批前景星系或星系团作为透镜，测量它们周围背景源的切向切变，研究这些前景天体的平均质量分布，或者与星系成团性进行联合分析，同时约束星系-暗晕关联和宇宙学参数。如果把这两者结合起来，就得到了当今弱引力透镜宇宙学的标准分析框架，通常被称为 3x2pt 分析：三个两点函数分别是前景星系位置与背景切变的 galaxy-galaxy lensing，前景星系位置与前景星系位置的**星系成团性（galaxy clustering）**，以及背景切变与背景切变的宇宙切变。
-
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/3x2pts.jpg" | relative_url }}" alt="弱引力透镜3x2pts示意图。Credit: Jessie Muir"><figcaption>弱引力透镜3x2pts示意图。Credit: Jessie Muir</figcaption></figure>
-
-
-我们以星系-星系透镜为例来看看弱引力透镜观测量的结构。对某个前景透镜和背景源而言，切向切变可以写成几何因子与透镜质量分布的乘积。
+Take galaxy–galaxy lensing to see the structure of the signal. For a given foreground lens and background source, the tangential shear is the product of a geometric factor and the lens mass distribution:
 
 $$
 \gamma_t\propto \frac{D_lD_{ls}}{D_s}\,\left[\Sigma(\theta)-\bar{\Sigma}(\le \theta)\right],
 $$
 
-几何因子由观测者、透镜、源之间的角直径距离决定，对应公式中的 $D&#95;l$、$D&#95;s$ 和 $D&#95;&#123;ls&#125;$；质量分布项$&#92;Sigma(&#92;theta)-&#92;bar&#123;&#92;Sigma&#125;(&#92;le &#92;theta)$ 则是透镜星系的面密度$&#92;Sigma(&#92;theta)$ 与平均面密度 $&#92;bar&#123;&#92;Sigma&#125;(&#92;le &#92;theta)$ 的差值，$&#92;theta$ 是透镜中心到源星系的角距离。这个质量分布项不仅包含了大尺度结构演化的幅度高低，当我们进入小尺度非线性区域时，还会包含星系-暗晕关联和重子物理反馈的信息。**非常粗略地说，弱透镜信号一半是在问”宇宙中的质量在哪里”，另一半是在问”源星系、透镜星系和我们之间的距离关系是什么”。这两者耦合在一起，难以区分开来。**
+Here $D&#95;l$, $D&#95;s$, and $D&#95;&#123;ls&#125;$ are the angular diameter distances between observer, lens, and source; $&#92;Sigma(&#92;theta) - &#92;bar&#123;&#92;Sigma&#125;(&#92;le &#92;theta)$ is the excess surface mass density at angular separation $&#92;theta$ from the lens center. That mass term encodes not only the overall amplitude of structure growth, but on small nonlinear scales also the galaxy–halo connection and baryonic feedback. **Roughly speaking, half of the weak lensing signal asks "where is the mass in the universe?" and the other half asks "what are the distances between us, the lens, and the source?"—and the two are tangled together.**
 
-这解释了弱透镜为什么信息量大但难用：它同时对宇宙膨胀历史和结构增长敏感；但在实际宇宙学分析中，许多物理系统误差会进入结构增长部分的模型。小尺度非线性结构要求我们理解暗物质晕内部的物质分布；即便在暗物质晕之外的准线性区域，往往也需要一定的星系-暗晕关联建模，或者用有效场论方法来参数化我们对小尺度物理的无知。这些纯暗物质或者说纯引力效应，尚且可以用大量的 N 体宇宙学模拟进行数据驱动的推断，但是真实宇宙中，引力差不多是你能想象的最简单的东西。
+This explains why weak lensing is rich in information yet notoriously difficult to use. It is sensitive to both expansion history and structure growth, which brings a host of astrophysical systematics into the structure-growth side. Nonlinear small-scale structure requires modeling matter inside dark matter halos, and even quasi-linear scales require galaxy–halo models or effective field theory parameterizations. Purely gravitational dark-matter effects can still be calibrated with large $N$-body simulations—but in the real universe, gravity is about the simplest force involved.
 
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/baryonic_feedback.png" | relative_url }}" alt="Large spread in matter power spectrum suppression across hydrodynamical simulations on small scales. Credit: Bigwood et al. (2025)"><figcaption>Large spread in predicted matter power spectrum suppression across different hydrodynamical simulations, especially on small scales. Credit: Bigwood et al. (2025)</figcaption></figure>
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/baryonic_feedback.png" | relative_url }}" alt="不同流体模拟模型给出的物质功率谱修正有巨大的差别，尤其是在小尺度区域。Credit: Bigwood et al. (2025)"><figcaption>不同流体模拟模型给出的物质功率谱修正有巨大的差别，尤其是在小尺度区域。Credit: Bigwood et al. (2025)</figcaption></figure>
+**Baryonic matter undergoes complex electromagnetic processes spanning vast ranges of scale that cannot be simulated from first principles.** Supernova explosions inject vast energy into surrounding gas; simulating that from first principles would require bridging nuclear scales to galactic scales simultaneously. We rely instead on subgrid empirical prescriptions whose parameters remain poorly calibrated. While pure dark-matter halos can be predicted robustly, real galaxy formation cools gas into halo centers while star formation, supernovae, and supermassive black hole feedback push gas outward—reshaping total halo profiles and the matter power spectrum. Weak lensing measures total mass and cannot separate dark matter from baryons. In cosmic shear, line-of-sight projection mixes small-scale baryonic uncertainties even into large angular scales. Traditional weak lensing analyses must therefore discard much of their small-scale signal and marginalize over many nuisance parameters, sacrificing a large share of their statistical power.
 
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/Impact_IA_Baryon.png" | relative_url }}" alt="Comparison of standard DES Y3 analysis (black) with analyses adding baryonic feedback and intrinsic alignment priors (green). Credit: Bigwood et al. (2025)"><figcaption>Standard DES Year-3 analysis (black) versus adding baryonic feedback and intrinsic alignment priors (green). Credit: Bigwood et al. (2025)</figcaption></figure>
 
-**重子物质有从各种完全不同的尺度演生出来的复杂电磁相互作用，这些从原理上就是不可能完全模拟出来的。**比如说，恒星演化末期产生的超新星爆发会把大量能量注入周围的气体，从第一性原理模拟这个过程需要把从核子尺度到星系尺度的物理都模拟出来，这完全没有任何可行性。于是我们只能用一些经验模型来描述这些过程，但即便是这些经验模型的参数，都常常缺乏可靠的观测数据来进行校准。暗物质只通过引力聚集时，数值模拟可以相对稳健地预言晕的统计性质；但真实宇宙里，星系形成会把气体冷却到晕中心，恒星形成和超新星会注入能量，超大质量黑洞的反馈又能把气体推到更大半径。这些过程会改变总物质功率谱和晕剖面，而弱透镜恰恰测量总质量，不会自动区分暗物质和重子。重子物理的影响在宇宙切变的测量中影响更大，因为宇宙切变的预测需要把 3 维的物质功率谱在视线方向上积分，换句话说就是视线方向上可能有各种尺度的物理，所以小尺度的重子物理不确定性会漏进大尺度观测量的建模。其结果就是，传统的弱引力透镜分析往往既要丢掉很多小尺度的信号，又要引入很多参数来刻画这些小尺度的物理不确定性，来避免对宇宙学参数的偏移。在尺度截断和参数边缘化的过程中，我们丢掉了很多信息，从而影响了得到的宇宙学约束的精度。
+A second astrophysical systematic is **intrinsic alignment (IA)**. Weak lensing assumes intrinsic galaxy orientations are random, but real galaxies respond to the large-scale tidal fields of their host halos—elliptical galaxies stretch along tidal axes, while disk spins align with tidal torques. Background galaxies therefore exhibit intrinsic shape correlations even without lensing, contaminating shear correlations in ways that better imaging or scale cuts cannot remove. Parameterizing and marginalizing over IA further inflates the nuisance parameter space.
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/Impact_IA_Baryon.png" | relative_url }}" alt="暗能量巡天前三年数据的标准分析（黑色）以及加入重子物理和本征对齐先验之后（绿色）的分析结果。Credit: Bigwood et al. (2025)"><figcaption>暗能量巡天前三年数据的标准分析（黑色）以及加入重子物理和本征对齐先验之后（绿色）的分析结果。Credit: Bigwood et al. (2025)</figcaption></figure>
+Measurement systematics are equally daunting. **Photometric redshifts (photo-$z$)** are unavoidable in traditional weak lensing: suppressing shape noise requires huge background samples, making high-S/N spectroscopy for every source prohibitively expensive. Wide-field imaging surveys infer redshifts from broadband colors, yielding noisy estimates and catastrophic outliers. Stage-III surveys group sources into tomographic bins and calibrate each bin's redshift distribution $n(z)$ via **self-organizing maps (SOM)** or **clustering redshifts**, yet residual calibration uncertainties still enter as nuisance parameters because any shift in the mean $n(z)$ biases the lensing kernel and shifts cosmological parameters.
 
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/LSST_impact_baryon.png" | relative_url }}" alt="Forecast showing that without external calibration of photo-z, IA, and baryonic effects, 10-year LSST constraints barely improve over Year 1. Credit: Robertson et al. (2026) / arXiv:2602.21863"><figcaption>Forecast showing that without additional external calibration of photo-$z$, intrinsic alignments, and baryonic effects, 10-year LSST cosmological constraints could end up close to Year-1 precision. Credit: Robertson et al. (2026) / arXiv:2602.21863</figcaption></figure>
 
-除了从质量分布建模进入的重子物理系统误差，引力透镜还会受到另一种天体物理系统误差，**本征对齐（Intrinsic Alignment, IA）**，的影响。弱透镜默认星系本征取向在统计上随机，平均后只留下透镜切变。但真实星系会受到它们暗晕所处的大尺度潮汐场的影响，从而产生取向与周围结构的对齐。比如椭圆星系的形状会被所在大尺度潮汐场拉伸，而盘星系的旋转轴则会被潮汐场的扭矩影响。这导致背景源星系即便在没有透镜效应的情况下也会产生形状的相关，它们在相关函数里和引力透镜信号混在一起，不能简单靠提高图像质量或者尺度截断消除。标准的弱透镜分析一般会引入参数化模型来描述本征对齐的影响，并且在分析中边缘化这些参数来避免对宇宙学参数的偏移，这导致弱透镜限制的参数空间进一步膨胀。
-
-测量上的系统误差同样令人头疼。**测光红移（photometric redshift, photo-z）**是弱透镜另一个绕不开的系统误差源。天文学中最可靠的红移来自光谱，尤其是星系的发射线和吸收线。但弱透镜需要海量背景星系来压低形状噪声，给每一个源做高信噪比光谱观测通常过于昂贵。大面积成像巡天更多依赖几个宽波段滤光片中的颜色来估计红移，效率虽高，但每个星系的红移很不精确，还经常出现灾难性误判。在 Stage-III 巡天中，直接使用单个星系测光红移进行弱透镜测量已经不可行，一般是把源星系分到几个 tomographic bins 中，然后使用**自组织映射（SOM, self-organizing map）**或者**成团性红移（clustering redshift）**方法对每个 bin 的红移分布进行校准，最后使用每个 bin 的红移分布 $n(z)$ 做理论预测。即便如此，校准的残差也需要作为自由参数进入宇宙学推断框架，否则 $n(z)$ 的均值校准偏差也会导致透镜效率核的系统性偏移，从而改变宇宙学参数的测量结果。
-
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/LSST_impact_baryon.png" | relative_url }}" alt="有的预测认为如果没有额外的测光红移和、本征对齐和重子效应的校准，LSST10年巡天对宇宙学的限制结果和一年巡天的结果差不多。Credit: Robert son et al.(2026)/2602.21863"><figcaption>有的预测认为如果没有额外的测光红移和、本征对齐和重子效应的校准，LSST10年巡天对宇宙学的限制结果和一年巡天的结果差不多。Credit: Robert son et al.(2026)/2602.21863</figcaption></figure>
-
-
-除了测光红移，星系形状的测量和校准也是很大的挑战。弱引力透镜常常需要在探测极限的边缘测量星系的形状，各种复杂观测效应，比如**点扩散函数（PSF）**泄露等，都会导致测量得到的星系形状系统性偏离真实形状。现代的弱透镜分析一般采用的是先测量后校准的方式，用一个线性响应模型去描述测量的系统误差：
+Galaxy shape measurement and calibration pose another major hurdle. Weak lensing pushes right down to the detection limit, where instrumental effects like **point-spread function (PSF)** leakage bias measured shapes. Modern analyses calibrate measured ellipticities with a linear response model:
 
 $$
 e_{\rm obs} = (1+m) e_{\rm true} + c,
 $$
 
-其中 $m$ 是乘性偏差，$c$ 是加性偏差。乘性偏差会直接导致弱透镜观测量幅度的系统缩放，而加性偏差可以通过假设各向同性来消除。乘性误差的校准精度是第四代弱引透镜巡天的一大技术挑战。
+where $m$ is the multiplicative bias and $c$ is the additive bias. Additive bias can be removed using isotropy, but multiplicative bias directly rescales the shear amplitude, making sub-percent $m$ calibration a central challenge for Stage-IV surveys.
 
-除了系统误差之外，结构增长和宇宙膨胀历史的耦合本身也使得弱引力透镜不适合作为暗能量探针。这是因为有很多其他的潜在物理机制可以只影响结构增长而不影响背景演化，比如说很多修改引力理论，惰性中微子，还有很多的暗物质模型。这导致在弱引力透镜中探测到的任何偏离$&#92;Lambda$CDM 的迹象，我们都无法确定它是暗能量演化的结果，还是结构增长被其他物理修改了。并且，由于弱透镜的分析需要庞大的参数空间，仅仅在$&#92;Lambda$CDM 模型上验证宇宙学分析管线，往往就需要百万 cpu 时的大量计算资源，更不可能对大量不同模型进行检验。
+Even aside from systematics, the coupling between structure growth and expansion makes weak lensing an awkward dark energy probe. Many non-dark-energy mechanisms—modified gravity, sterile neutrinos, exotic dark matter—alter structure growth without changing background expansion. Any deviation from $&#92;Lambda$CDM seen in weak lensing is therefore ambiguous. Worse, the huge nuisance parameter space means validating a single $&#92;Lambda$CDM pipeline can consume millions of CPU hours, making broad model testing impractical.
 
-在这些问题的共同作用下，把弱引力透镜数据加到 BAO+CMB+SN 的组合上对暗能量进行限制，所得到的往往只有 10%-20%的提升。虽然弱透镜在二十多年前就在**暗能量工作组（dark energy task force）**的战略设计中被列为一个重要的暗能量探针，但直到现在，弱透镜在暗能量测量方面的贡献仍然聊胜于无，而且在未来的巡天中，弱透镜的系统误差问题还会变得更加棘手。**这是一个不理想的暗能量探针，它虽然包含了我们想要的背景演化信息，但是我们无法把它从结构增长和重子物理中提取出来。**
+Together, these limitations mean adding weak lensing to BAO+CMB+SN typically improves dark energy constraints by only 10%–20%. Although the **Dark Energy Task Force** spotlighted weak lensing as a flagship dark energy probe more than twenty years ago, its practical contribution to dark energy constraints remains modest—and systematics will only tighten in future surveys. **Weak lensing is an imperfect dark energy probe: it carries the expansion information we want, but we struggle to disentangle it from structure growth and baryonic physics.**
 
-## 切变比：分离几何与结构
+## Shear Ratio: Separating Geometry from Structure
 
-**为了分离弱引力透镜的几何信息和结构增长信息，Bhuvnesh Jain和Andy Taylor在2003年提出了切变比（Shear Ratio, SR）的概念。**假设同一个前景透镜后面有两组不同红移的背景源。它们看到的是同一个透镜质量分布，因此两个切变信号相除时，透镜质量分布作为公共因子被约掉，留下的主要就是距离比。我们回顾星系-星系透镜的切向切变公式：
+**To separate geometry from structure growth in weak lensing, Bhuvnesh Jain and Andy Taylor proposed the Shear Ratio (SR) in 2003.** Suppose two sets of background sources at different redshifts lie behind the same foreground lens. Both see the exact same foreground mass distribution, so taking the ratio of their tangential shears cancels the mass profile, leaving primarily a ratio of distances. Returning to the galaxy–galaxy lensing equation:
 
 $$
 \gamma_t\propto \frac{D_lD_{ls}}{D_s}\,\left[\Sigma(\theta)-\bar{\Sigma}(\le \theta)\right],
 $$
 
-其中 $D&#95;l$ 是观测者到透镜的角直径距离，$D&#95;s$ 是观测者到源的角直径距离，$D&#95;&#123;ls&#125;$ 是透镜到源的角直径距离，$&#92;Sigma(&#92;theta)$ 是投影面密度分布。对同一个透镜取两个源红移的比值，$&#92;Sigma(&#92;theta)$ 近似抵消，得到
+Taking the ratio for two source redshifts behind the same lens cancels $&#92;Sigma(&#92;theta)$ approximately:
 
 $$
 \frac{\gamma(z_{s,2})}{\gamma(z_{s,1})}
@@ -177,97 +166,87 @@ $$
 \frac{D_{ls,2}D_{s,1}}{D_{s,2}D_{ls,1}}.
 $$
 
-**因此切变比对前景晕的质量、剖面形状和许多小尺度重子物理不确定性不敏感，天然适合用来测量宇宙膨胀历史，从而限制暗能量。**
+**The shear ratio is thus insensitive to foreground halo mass, density profile shape, and small-scale baryonic physics—making it a natural geometric probe of expansion history and dark energy.**
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/shear_ratio.png" | relative_url }}" alt="切变比方法的几何示意图。Credit：Qinxun Li / nanobanana2"><figcaption>切变比方法的几何示意图。Credit：Qinxun Li / nanobanana2</figcaption></figure>
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/shear_ratio.png" | relative_url }}" alt="Geometric schematic of the shear ratio method. Credit: Qinxun Li / nanobanana2"><figcaption>Geometric schematic of the shear ratio method. Credit: Qinxun Li / nanobanana2</figcaption></figure>
 
+Think of it as experimental design. Ordinary weak lensing turns two knobs at once: changing cosmology changes both distances and structure growth. The shear ratio locks the foreground lens mass fixed and compares only how efficiently that same gravitational potential lenses a nearer versus farther background sheet. Just as BAO extracts a "standard ruler" from galaxy clustering, the shear ratio extracts a "standard lever" from weak lensing to constrain expansion directly.
 
-这个想法也可以从实验设计角度理解。普通弱透镜测量同时改变两个旋钮：如果宇宙学参数变了，距离关系变，结构增长和前景透镜的密度轮廓也变。切变比试图把“同一个透镜”的质量分布部分固定住，只比较不同背景距离带来的响应差异。这样得到的信号不再主要关心这个透镜暗晕有多重、气体反馈怎样、修改引力理论如何改变暗晕轮廓，而是关心同一个引力势阱对近背景源和远背景源的透镜效率有什么不同。这样就可以像从星系成团性数据中提取出 BAO 作为标准尺一样，从弱引力透镜的数据里提取出切变比作为一个“标准杠杆”，间接对膨胀历史产生限制。
+**Measured against the four weak-lensing systematics above, however, the shear ratio alone still falls short.** It eliminates mass-modeling uncertainties (baryonic feedback and nonlinear growth), but not photo-$z$ errors or shape calibration. For intrinsic alignments, cleanly separating the lens and source redshift distributions would in principle eliminate IA contamination—yet with photometric redshifts, non-overlapping redshift distributions are nearly impossible to guarantee, so residual IA breaks geometric purity. Meanwhile, photo-$z$ calibration errors—especially mean-$z$ shifts—translate directly into geometric biases on dark energy. As a result, Stage-III weak-lensing surveys have used shear ratios mainly as an auxiliary tool to calibrate photo-$z$ and IA parameters rather than as a standalone dark energy probe.
 
-**但如果我们拿着切变比方法去对照前文所述的弱透镜系统误差，就会发现它并不足以解决问题。**它虽然把从质量建模进入的系统误差，包括重子反馈和结构增长的物理不确定性，给去掉了，但是测光红移和形状校准并没有。至于本征对齐，理论上如果我们能让前景透镜样本和两个背景源样本的红移分布完全不重叠，那么本征对齐就无法污染切变比信号。但是，在使用测光红移进行样本划分的情况下，完全不重叠的红移分布是很难实现的，残留的本征对齐污染会完全打破切变比的几何纯净性，对暗能量限制结果产生污染。而测光红移的校准误差则会变成给定宇宙学模型预测切变比时的主导误差，尤其是其平均值的偏移会直接变成几何偏移，导致暗能量参数的系统性偏移。正因如此，在许多 Stage-III 弱透镜分析中，切变比更多被用作校准 photo-z 和 本征对齐 的辅助信息，而不是一个独立的主力暗能量探针。
+The geometry of the shear ratio is clean, but traditional weak lensing cannot feed it clean enough shear measurements. Left as a sidekick to 3×2pt analyses, it is a textbook case of *"possessing an anti-chapping salve, yet using it only to bleach silk."*
 
-切变比的几何思想很干净，但传统弱透镜给它提供的切变测量并不够干净。这使它徒具优雅的理论框架，却无法真正发挥它作为一个独立几何探针的潜力，只能给 3$&#92;times$2pts 的分析打下手，可谓“善为不龟手之药，世世以洴澼絖为事”。
+## Kinematic Lensing: An Arrow Without a Target
 
-## 运动学透镜：无的之矢
+Shear ratio is not the only marginalized technique in weak lensing waiting for its true calling.
 
-弱透镜领域比较边缘、“世以洴澼絖为事”的方法，并不只切变比这一个。
-
-弱引力透镜之所以棘手，很大程度是因为我们不知道每个背景星系在被透镜扭曲之前长什么样。观测到的椭率大致可以写成
+Traditional weak lensing is noisy primarily because we do not know what each background galaxy looked like before lensing distorted it:
 
 $$
 e_{\rm obs}\approx e_{\rm int}+\gamma.
 $$
 
-单个星系的本征椭率通常远大于透镜切变，构成了弱引力透镜的主导统计噪声，也就是所谓的**形状噪声（shape noise）**。这一项正比于
+Intrinsic ellipticity dominates over shear, producing **shape noise** that scales as
 
 $$
 Var_{\rm SN}=\sigma_e^2/N_{\rm source},
 $$
 
-其中 $&#92;sigma&#95;e$ 是单个星系的切变测量噪声，在标准的弱引力透镜方法就是星系的本征椭率弥散，$N&#95;&#123;&#92;rm source&#125;$ 是背景源的数量。
+where $&#92;sigma&#95;e$ is the per-galaxy shear noise (the intrinsic ellipticity dispersion in traditional weak lensing) and $N&#95;&#123;&#92;rm source&#125;$ is the number of source galaxies.
 
-我们回顾前面提到的四种弱引力透镜系统误差，其中的测光红移和本征对齐，都是因为我们对每个星系的本征形状和取向一无所知，才会进入我们的分析框架，成为系统误差。如果我们能想办法猜出一个星系在被透镜扭曲之前长什么样，那么即便这个猜测没那么准确，也足以降低本征椭率的噪声，这正是运动学透镜的用武之地！弱引力透镜的主导误差项通常就是本征椭率弥散，也就是说，如果我们能把单个星系的本征椭率弥散从 0.3 降低到 0.1，那么同样数量的背景源就相当于增加了 9 倍，弱透镜测量的精度就大大提升了。这就让使用少量的有光谱红移的星系进行弱透镜测量成为可能。一旦我们能使用光谱红移样本，我们就能把透镜样本和源样本的红移分布彻底分开，从而避免本征对齐进入星系-星系透镜的信号。那么，我们究竟能不能把星系被透镜扭曲之前的样子猜出来呢？
+Look back at the four weak-lensing systematics: both photo-$z$ and intrinsic alignments enter our analysis because we know nothing about individual galaxies' unlensed shapes, forcing us to rely on massive photometric samples. If we could infer a galaxy's unlensed shape—even imperfectly—we could slash shape noise. Reducing $&#92;sigma&#95;e$ from 0.3 to 0.1 is statistically equivalent to increasing the source sample ninefold, making weak lensing viable with far smaller spectroscopic samples. Once sources have spectroscopic redshifts, lens and source redshift distributions separate cleanly, eliminating intrinsic alignment contamination in galaxy–galaxy lensing. But can we actually infer a galaxy's unlensed shape?
 
-**运动学透镜（Kinematic Lensing, KL）**利用旋转盘星系的速度场为单个星系的形状推断提供额外约束。盘星系不仅有测光图像上的形状，其内部旋转速度场也可以通过多普勒频移测出，最好是用**积分视场光谱仪（IFU）**或者 21cm 射电观测，从发射线的波长推出。引力透镜改变图像的角位置和形状，但却无法改变光谱频移。我们预期一个盘星系的测光主轴应该和速度场主轴是一致的，但是被引力透镜扭曲的话，只有测光主轴会受到影响，速度场主轴则不受影响。比较测光主轴与运动学主轴之间的错位，就能提取和主轴成 45°的方向上的透镜切变。
+**Kinematic Lensing (KL)** uses the internal velocity field of rotating disk galaxies to constrain each galaxy's intrinsic shape. Beyond its photometric image, a disk galaxy's rotation field can be measured via Doppler shifts of emission lines—ideally with an **integral field unit (IFU)** or 21 cm radio observations. Lensing shears the image's angular shape, but it cannot alter spectral Doppler shifts. For an unlensed disk, the photometric major axis and kinematic major axis align; lensing rotates the photometric axis while leaving the kinematic axis unchanged. Measuring the misalignment between the two directly extracts the shear component at 45° to the major axis.
 
-这个想法最初由 Andrew Blain 在 2002 年提出，作为 ALMA 的 CO 观测的一种潜在科学目标。但在此后的 20 年里一直应者寥寥，被冠以多种不同的名字重新提出了好几次，比如“precision weak lensing”、“kinematic lensing”、“direct shear mapping”等等，但从未有人真的在巡天数据上开展过宇宙学分析，仅有的两次观测尝试虽然都测到了切变，但是都主要是为了验证方法的可行性，测量局限在数目很少的星系上。
+Andrew Blain first proposed this idea in 2002 as a science case for ALMA CO observations. Over the next two decades it drew limited traction, resurfacing under various names—"precision weak lensing," "kinematic lensing," "direct shear mapping"—yet was never applied to a full cosmological survey. The only two observational demonstrations measured shear on tiny proof-of-concept samples.
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kl_vplane.png" | relative_url }}" alt="运动学透镜的原理示意图。$a_1$和$a_2$分别代表星系真正主轴在天空平面上的投影，在引力透镜作用之前，它既是测光主轴，又是运动学主轴；在透镜作用之后，就只是运动学主轴，和测光主轴$b_1$之间产生了一个夹角。Credit: Gurri et al. (2020)"><figcaption>运动学透镜的原理示意图。$a_1$和$a_2$分别代表星系真正主轴在天空平面上的投影，在引力透镜作用之前，它既是测光主轴，又是运动学主轴；在透镜作用之后，就只是运动学主轴，和测光主轴$b_1$之间产生了一个夹角。Credit: Gurri et al. (2020)</figcaption></figure>
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kl_vplane.png" | relative_url }}" alt="Schematic of kinematic lensing showing how lensing tilts the photometric major axis b1 relative to the unlensed kinematic axis a1. Credit: Gurri et al. (2020)"><figcaption>Schematic of kinematic lensing: $a&#95;1$ and $a&#95;2$ mark the galaxy's true projected axes before lensing (both photometric and kinematic). After lensing, $a&#95;1$ remains the kinematic axis while the photometric axis shifts to $b&#95;1$, opening a measurable misalignment angle. Credit: Gurri et al. (2020)</figcaption></figure>
 
+In 2013, Eric Huff and collaborators showed that incorporating the **Tully–Fisher Relation (TFR)**—the empirical scaling between a disk galaxy's rotation velocity and luminosity—recovers the shear component along the major axis as well, yielding both shear components for full cosmological analyses. The TFR gives a prior on intrinsic rotation speed, which constrains the disk's inclination and thus its unlensed projected ellipticity.
 
-2013 年，Eric Huff 等人提出可以通过引入**塔利-费舍尔关系（Tully-Fisher Relation, TFR）**来进一步把主轴方向上的切变也测出来，这样我们就可以用完整的两个分量的切变来做宇宙学分析了。塔利-费舍尔关系是盘星系旋转速度与光度之间的经验标度关系。TFR 给出旋转速度的先验估计，从而反推出倾角，继而确定盘星系在被透镜扭曲之前的投影椭率。
+In 2025, Pranjal et al. used the DEIMOS multi-slit spectrograph on Keck to observe three disk galaxies with kinematic lensing, combining TFR and axis misalignment to achieve **shape noise of $&#92;sigma&#95;&#92;gamma &#92;approx 0.026$—an order of magnitude below traditional weak lensing's $&#92;sigma&#95;&#92;gamma &#92;approx 0.3$.** Though based on a tiny, high-quality sample, it proved the method's promise.
 
-Pranjal 等人在 2025 年用 Keck 望远镜的 DEIMOS 多目标狭缝光谱仪对 3 个盘星系进行了运动学透镜观测，同时利用 TFR 和速度场主轴夹角两个信息，**得到了形状噪声约$&#92;sigma&#95;&#92;gamma&#92;approx 0.026$的切变测量，已经比传统弱透镜的$&#92;sigma&#95;&#92;gamma&#92;approx 0.3$降低了一个数量级。**虽然这个结果是基于非常小的高质量样本的，但它确实展示了运动学透镜的潜力。
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kl_obs.png" | relative_url }}" alt="Example kinematic lensing observation showing photometric image (top), 2D slit spectrum (bottom), and extracted rotation curve (right). Credit: Pranjal et al. (2025)"><figcaption>Example kinematic lensing observation: photometric image (top), 2D slit spectrum (bottom), and extracted rotation curve (right). Credit: Pranjal et al. (2025)</figcaption></figure>
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kl_obs.png" | relative_url }}" alt="运动学透镜观测的例子，上方是测光图像，下方是狭缝二维光谱图，右边是从光谱图中提取的旋转速度曲线。Credit: Pranjal et al. (2025)"><figcaption>运动学透镜观测的例子，上方是测光图像，下方是狭缝二维光谱图，右边是从光谱图中提取的旋转速度曲线。Credit: Pranjal et al. (2025)</figcaption></figure>
+The price of kinematic lensing is demanding observations—high-resolution imaging plus spatially resolved spectroscopy—and unexplored galaxy-physics systematics: real disks are not infinitely thin, TFR evolves with redshift, and low-S/N parameter degeneracies can bias estimates. Still, if the cosmological payoff were compelling enough, the community would gladly wade into galaxy kinematics to solve these systematics, just as it once waded into PSF modeling and photo-$z$ calibration for standard weak lensing.
 
+**The real problem was that kinematic lensing lacked a killer application that traditional weak lensing could not already do.** Shrinking statistical error bars on cosmic shear or 3×2pt is not enough to justify a dedicated survey when Stage-IV weak lensing is already systematics-limited by photo-$z$, IA, and baryonic feedback. Kinematic lensing sidesteps photo-$z$ and IA, yet our ignorance of baryonic physics still wipes out much of its statistical gain. Without a unique use case, kinematic lensing was an arrow without a target.
 
-运动学透镜的代价是，它要求高分辨率成像和空间分辨光谱，需要能从发射线中恢复盘星系速度场。星系真实形态和运动学结构也不会总是理想薄盘，TFR 的红移演化、盘厚度、低信噪比下的参数简并都会带来各种各样的系统误差。这些问题基本上还没有被系统研究过。当然，只要运动学透镜的科学回报足够诱人，观测宇宙学界就会愿意为此进入星系运动学的沼泽里去把这些系统误差一个个搞清楚，就像当年为了弱引力透镜而进入图像处理和测光红移的沼泽一样。
+## KiLeR: Completing the Pair
 
-**真正的问题还是运动学透镜缺乏一个不能被传统弱引力透镜方法代替的应用情景**：只是把宇宙切变和 3x2pt 的统计误差提高好几倍，并不足以说服整个社区去投入大量资源和精力去克服这些系统误差，更难以论证一个专门的巡天项目来做这个事情。这一代弱引力透镜巡天已经足以把统计误差降低很多，以至于像本征对齐，测光红移和重子物理建模这样的系统误差已经成为主导了。KL 虽然可以绕过前两者，但是我们对重子物理的无知仍然会让大量的统计精度都被浪费掉。运动学透镜在这一点上并没有本质的优势，是一把无的之矢，缺乏一个明确的应用场景来证明它的不能被传统弱引力透镜方法替代的独特价值。
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/PPAP.png" | relative_url }}" alt="Anyone still remember this meme?"><figcaption>Anyone still remember this meme?</figcaption></figure>
 
+Put kinematic lensing and the shear ratio side by side, and it becomes obvious that the key to the shear ratio's lock existed before the lock was even invented. The paper's core idea boils down to one sentence: **measure background source shears with kinematic lensing, and combine them into shear ratios—capturing the strengths of both while canceling the weaknesses of each.** The author calls this combination **KiLeR** (*Kinematic Lensing Ratio*).
 
-## KiLeR：取长补短
+The synergy works in both directions.
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/PPAP.png" | relative_url }}" alt="还有人记得这个梗吗？"><figcaption>还有人记得这个梗吗？</figcaption></figure>
+The shear ratio had clean geometry from day one, yet never became a standalone dark energy probe because traditional weak lensing could not supply clean enough shears: photo-$z$ errors do not cancel in the ratio, and residual intrinsic alignments corrupt the geometric signal. **Kinematic lensing solves both problems.** By slashing shape noise, it enables high-S/N shear measurements from modest spectroscopic samples; because measuring rotation fields requires spectra in the first place, photo-$z$ errors never enter; and because shear is estimated per galaxy rather than by averaging over random orientations, intrinsic alignments do not contaminate the signal in the traditional way. Kinematic lensing hands the shear ratio exactly what it always lacked: clean shears with spectroscopic redshifts and no IA contamination.
 
+**The reverse direction is just as vital.** Even with ultra-low shape noise, feeding kinematic lensing into cosmic shear runs straight into foreground mass modeling and baryonic feedback. Combining kinematic lensing with the shear ratio cancels the foreground mass profile, preventing baryonic ignorance from erasing kinematic lensing's statistical precision.
 
-把运动学透镜技术和切变比方法放到一起看，我们不难发现，切变比的系统误差这把锁，其钥匙在锁诞生之前就已经存在了。这篇论文最重要其实就是一句话：**用运动学透镜测量背景源切变，再把这些切变组成切变比，这样能兼采两者之长，避开两者之短。**作者把这个组合叫做**KiLeR**，就是 Kinematic Lensing Ratio 的缩写。
+KiLeR is therefore far more than a simple mash-up. Kinematic lensing plus cosmic shear hits the baryonic wall; traditional weak lensing plus shear ratio hits the photo-$z$ and IA wall. Crossing them avoids both dead ends: kinematic lensing gives the shear ratio clean shears, and the shear ratio frees kinematic lensing from mass modeling. Out of the four major weak-lensing systematics, KiLeR sidesteps mass modeling, photo-$z$ errors, and intrinsic alignments—leaving **shear calibration** as the single primary systematic to control.
 
-这个组合的价值，要从两个方向看。
+## Letting the Data Speak: KiLeR's Dark Energy Forecast
 
-切变比的想法很早就提出来了，但始终没能成为独立的主力暗能量探针。原因我们前面已经说清楚了：它需要两组不同红移处的干净切变，而传统弱透镜提供不了。测光红移的误差在取比值时不会抵消，反而直接进入几何解释；本征对齐在统计平均中残留的相关性，同样不会因为做了比值就自动消失。这正是切变比长期被限制在校准系统误差参数的辅助角色、无法独当一面用来限制暗能量的根本原因。
+A theoretically clean probe still needs a realistic observational path. High-resolution imaging and spatially resolved spectroscopy are expensive, yet Stage-IV space-based wide-field surveys carry slitless spectrographs for BAO—and techniques for reconstructing galaxy kinematics from slitless spectra have matured rapidly, especially with **JWST NIRCam Wide Field Slitless Spectroscopy (WFSS)**. That makes implementing kinematic lensing on the **Nancy Grace Roman Space Telescope** (slated to launch this September) a realistic target.
 
-**运动学透镜恰好可以解决这两个问题。**它能够把形状噪声大幅压低，从而允许我们用一小部分有光谱红移的星系来实现信噪比足够的切变测量。并且它要从光谱中恢复旋转速度场，天生需要源星系的光谱观测，一开始就不会有测光红移出现。此外，它逐星系估计切变，不再依赖"大量星系的取向随机"这个统计前提，本征对齐因此不以传统方式进入切变估计。换句话说，运动学透镜给了切变比它一直缺少的东西：一组红移可靠、没有本征对齐污染的切变测量。
+The paper's baseline forecast assumes the medium-depth tier of Roman's **High Latitude Wide Area Survey (HLWAS)** covering 2,400 deg². Source parameters follow Xu et al. (2023)'s Roman KL cosmic-shear forecast: $0.6 &#60; z &#60; 3$ divided into 10 redshift bins, total source density $n&#95;g = 4&#92;;&#92;mathrm&#123;arcmin&#125;^&#123;-2&#125;$, and effective shape noise $&#92;sigma&#95;&#92;gamma = 0.035$, derived from simulated catalogs selected on emission-line S/N, morphology, angular size, and brightness (primarily star-forming disks with resolved emission lines). Foreground lenses use DESI samples: **Bright Galaxy Survey (BGS)** split into three bins over $0.1 &#60; z &#60; 0.4$, plus one **Luminous Red Galaxy (LRG)** bin over $0.4 &#60; z &#60; 0.6$, assumed to overlap the Roman footprint (while DESI itself does not cover Roman's southern footprint, southern surveys like 4MOST CRS will provide comparable samples).
 
-**反过来的方向同样重要。**运动学透镜把单个星系的切变测准了，但如果拿它来做宇宙切变——统计整个天区上背景星系形状的关联——前景大尺度结构的质量分布仍然是绕不开的。暗物质晕的密度剖面、重子反馈对物质功率谱的修正，这些跟运动学透镜的测量精度无关，却决定了宇宙学参数的测量是否可靠。当我们把它和切变比结合的时候，质量分布被消去，从而使得我们不必因为我们对重子物理的无知而丢掉被运动学透镜的低噪声切变测量带来的信息增益。这才能充分发挥运动学透镜的潜力，而不是和弱引力透镜一样在重子反馈的狂风面前望洋兴叹。
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_nofz.png" | relative_url }}" alt="Redshift distributions of the foreground lens and background source samples. Credit: Li et al. (2026)"><figcaption>Redshift distributions of the lens and source samples. Credit: Li et al. (2026)</figcaption></figure>
 
-所以 KiLeR 不只是两个方法的简单拼接。如果运动学透镜配上宇宙切变，形状噪声是低了，但质量建模的瓶颈还在；如果传统弱透镜配上切变比，质量分布是约掉了，但测光红移和本征对齐照样污染几何信号。KiLeR 的交叉互补避开了这两条死胡同：运动学透镜给切变比提供干净切变，切变比给运动学透镜免除质量建模。最终我们就得到了一个**干净、稳健**的几何探针，在前述的弱透镜四大误差中，KiLeR 规避了质量建模的不确定性，测光红移误差和本征对齐的污染，只需要控制**切变测量的校准**就可以了。
+To compare directly with current data, the paper adopts the best-fit $w&#95;0w&#95;a$CDM cosmology from DESI DR2 BAO + Union3 SN Ia + Planck CMB as the fiducial input model. Galaxy–galaxy lensing shear signals are generated using HSC's `AUM` package with DESI redshift distributions and galaxy–halo models, while full analytical covariances—including Gaussian, non-Gaussian, and **super-sample variance** terms—are computed with KiDS's `OneCovariance` code (validated on KiDS-Legacy). As shown below, the two higher-redshift lens bins (BGS3 and LRG1) already distinguish the fiducial $w&#95;0w&#95;a$CDM model from Planck18 $&#92;Lambda$CDM, whereas lower-redshift lens bins carry larger uncertainties—indicating that adding even higher-redshift lenses (readily available up to $z &#60; 1.6$ from ground-based spectroscopic surveys by the time Roman flies) will boost constraining power further.
 
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_signal.png" | relative_url }}" alt="Forecast KiLeR shear ratios and uncertainties across lens bins (top to bottom) and source bins (left to right), normalized to the lowest source bin and divided by Planck18 LambdaCDM. Credit: Li et al. (2026)"><figcaption>Forecast KiLeR shear ratios and errors across lens bins (top to bottom) and source bins (left to right), normalized to the lowest source bin and divided by Planck18 $&#92;Lambda$CDM. The red dashed line marks the fiducial $w&#95;0w&#95;a$CDM model. Credit: Li et al. (2026)</figcaption></figure>
 
-## 用数据说话：KiLeR 的暗能量测量能力
-
-一个理论上干净的探针，如果实现的代价过于昂贵，也是无法实现从预测到观测的惊险一跃的。KiLeR 的实现需要高分辨率成像和空间分辨光谱，这些都是昂贵的观测资源。幸运的是，为了测量 BAO，Stage-IV 的空间宽场巡天均配备了无缝光谱仪，而从无缝光谱数据中重建运动学信息的技术也在最近几年得到了飞速发展，尤其是在**詹姆斯韦布望远镜（JWST）**的**近红外相机（NIRCam）**的**宽场无缝光谱（WFSS）**模式的观测中得到了验证。基于这些技术进展，在预计于今年 9 月发射的 **罗曼空间望远镜（Nancy Grace Roman Space Telescope）**上实现运动学透镜的测量，是一个颇有希望实现的目标。
-
-论文的预测基于 Roman 的**高银纬宽场巡天（High Latitude Wide Area Survey, HLWAS）**中等深度的部分，面积为 2,400 平方度。源星系样本按照徐家川等人（2023）的 Roman KL 宇宙切变预测的参数设置，覆盖红移范围 0.6<z<3，分成 10 个红移分格，总数密度为 $n&#95;g=4&#92; &#123;&#92;rm arcmin&#125;^&#123;-2&#125;$，形状噪声 $&#92;sigma&#95;&#92;gamma=0.035$。这些参数是根据发射线信噪比、星系形态和角大小、星系总体亮度等因素，在仿真星表上进行选择的结果。这些源主要是有强发射线、形态和速度场可分辨的恒星形成盘星系。透镜样本采用 DESI 的星系样本：把**亮星系巡天（BGS）**样本分成三个红移分格，覆盖 0.1<z<0.4，对于**亮红星系（LRG）**样本则只用一个覆盖 0.4<z<0.6 的红移分格，并假设它们完全覆盖 Roman 巡天的区域。虽然实际上 DESI 并不能覆盖 Roman 的南天区域，但是作者认为这个假设是合理的，因为像 4MOST CRS 这样的南天光谱巡天也会提供类似的样本。
-
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_nofz.png" | relative_url }}" alt="透镜样本和源样本的红移分布。Credit: Li et al. (2026)"><figcaption>透镜样本和源样本的红移分布。Credit: Li et al. (2026)</figcaption></figure>
-
-
-为了能够直接和现有的其他探针数据结合并做比较，论文采用了 DESI DR2 BAO、Union3 SN Ia 和 Planck CMB 这三个数据集，并且用它们结合起来的最佳拟合$w&#95;0w&#95;a$CDM 宇宙学模型作为 KiLeR 预测的输入模型。有了宇宙学模型之后，论文用 HSC 合作组开发的`AUM`程序包，基于 DESI 真实样本上得到的红移分布和星系-暗晕关联模型，生成了星系-星系透镜的切变测量数据。协方差矩阵对于误差预测而言至关重要，这里论文采用的则是 KiDS 合作组开发的`OneCovariance`解析协方差矩阵估计程序包，它包含了高斯项、非高斯项和**超样本方差（super-sample variance）**三部分，并且被用于 KiDS-Legacy 的宇宙切变分析中。得到了星系-星系透镜的切变测量和协方差矩阵之后，就可以计算切变比率及其误差了。如下图所示，在红移较高的两个透镜分格（BGS3 和 LRG1）中，切变比率已经足以区分输入的$w&#95;0w&#95;a$CDM 模型和 Planck18 $&#92;Lambda$CDM 模型了；而在更低红移的透镜分格中，切变比率的误差较大，无法区分这两个模型。这意味着增加更高红移的透镜样本对 KiLeR 的暗能量测量能力会有所提升——考虑到 DESI 这种地基光谱巡天的选源测量，在 Roman 上天的时候，红移$z&#60;1.6$的透镜样本基本上是现成的。
-
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_signal.png" | relative_url }}" alt="KiLeR的切变比测量和误差预测，从上到下是不同的透镜红移分格，从左到右是不同的源红移分格。每个点都用红移最低的源红移分格做了归一化，然后再除以Planck18 $\Lambda$CDM模型的预测。红色虚线为输入的宇宙学模型的预测。Credit: Li et al. (2026)"><figcaption>KiLeR的切变比测量和误差预测，从上到下是不同的透镜红移分格，从左到右是不同的源红移分格。每个点都用红移最低的源红移分格做了归一化，然后再除以Planck18 $\Lambda$CDM模型的预测。红色虚线为输入的宇宙学模型的预测。Credit: Li et al. (2026)</figcaption></figure>
-
-
-得到了数据向量和协方差矩阵之后，就可以构建似然函数来进行宇宙学参数的推断了。论文使用了`Cobaya`程序包来做这个蒙特卡洛采样，然后用**暗能量品质因子（Figure-of-Merit, FoM）**衡量 $w&#95;0$-$w&#95;a$ 平面上的限制能力：
+Cosmological inference is run via MCMC in `Cobaya`, quantifying dark energy constraining power with the **Figure-of-Merit (FoM)** in the $w&#95;0$–$w&#95;a$ plane:
 
 $$
 \mathrm{FoM}=\frac{1}{\sqrt{\det\mathrm{Cov}(w_0,w_a)}}.
 $$
 
-下表汇总了 KiLeR 单独及与其他探针组合的 $w&#95;0$、$w&#95;a$ 误差和品质因子，最后两行为 CMB+BAO 和 CMB+BAO+SN 的当前约束作为对比的基准。
+The table below summarizes $w&#95;0$, $w&#95;a$, and FoM for KiLeR alone and combined with other probes, with current CMB+BAO and CMB+BAO+SN constraints as baselines:
 
-| 数据集 | $w&#95;0$ | $w&#95;a$ | FoM |
+| Dataset | $w&#95;0$ | $w&#95;a$ | FoM |
 |--------|------|------|-----|
 | KiLeR | $-0.636^&#123;+0.155&#125;&#95;&#123;-0.131&#125;$ | $-1.38^&#123;+0.85&#125;&#95;&#123;-0.90&#125;$ | 34.6 |
 | KiLeR+SN | $-0.698^&#123;+0.080&#125;&#95;&#123;-0.070&#125;$ | $-0.92^&#123;+0.42&#125;&#95;&#123;-0.45&#125;$ | 104 |
@@ -280,64 +259,58 @@ $$
 | CMB+BAO | $-0.431^&#123;+0.219&#125;&#95;&#123;-0.223&#125;$ | $-1.70^&#123;+0.63&#125;&#95;&#123;-0.64&#125;$ | 37.2 |
 | CMB+BAO+SN | $-0.673^&#123;+0.092&#125;&#95;&#123;-0.089&#125;$ | $-1.05^&#123;+0.29&#125;&#95;&#123;-0.31&#125;$ | 102 |
 
-首先，**KiLeR 单独给出的暗能量 FoM 为 34.6，这超过了目前任何一个单独探针的约束能力**，包括 SN、BAO 和 CMB，但是考虑到Roman时代的其他探针也会有显著提升，这个数字并不算特别惊人。**它的意义在于，KiLeR 作为一个独立的几何探针，已经能够提供有竞争力的暗能量约束了，这说明它确实具有独立的信息量，而不是像传统弱透镜的切变比那样只能给别的方法打下手了。**论文还检查了单个透镜红移分格的贡献，发现 BGS3 和 LRG1 贡献最大，FoM 分别约为 8 和 20，而更低红移 bin 的贡献较小。如果加入红移$0.6&#60;z&#60;0.8$的 LRG2 透镜样本，KiLeR 单独的品质因子可以提升到45，这说明更高红移的透镜样本对 KiLeR 的暗能量测量能力有显著提升。
+First, **KiLeR alone reaches FoM = 34.6, exceeding any single existing probe** (SN, BAO, or CMB individually). While other probes will also improve by the Roman era, this demonstrates that KiLeR carries genuine standalone dark energy constraining power—no longer relegated to a calibration sidekick. Breaking down contributions by lens bin, BGS3 and LRG1 dominate (FoM $&#92;approx 8$ and $20$, respectively). Adding a single higher-redshift lens bin, LRG2 ($0.6 &#60; z &#60; 0.8$), lifts standalone KiLeR FoM to 45.
 
-其次，**KiLeR与SN，BAO或者CMB中的任何一个结合时，品质因子都能提升到100以上，超过现有的CMB+BAO+SN组合的约束能力。**这意味着KiLeR和其他探针的参数简并关系比较互补，尤其是和BAO或CMB的组合。这是因为DESI BAO和Roman KiLeR既有重叠的红移范围，而其测量精度最好的红移范围又比较互补。BAO在红移1以下的测量精度很好，已经逼近宇宙方差极限；而KiLeR虽然也有一些红移1以下的数据，但主要还是在1到3的红移范围内，正好能够把BAO标准尺延伸到高红移。因此，当KiLeR和BAO结合时，我们就得到了一个覆盖更宽红移范围的宇宙膨胀历史测绘结果，从而帮助打破BAO的 $w(z)$ 与 $&#92;Omega&#95;&#123;&#92;rm DE&#125;$ 之间的参数简并。我们可以从参数的后验分布图上清楚地看到这一点：
+Second, **combining KiLeR with any single existing probe (SN, BAO, or CMB) pushes FoM above 100—surpassing today's full CMB+BAO+SN combination.** This reflects strong geometric complementarity: DESI BAO peaks below $z = 1$ (near the cosmic variance limit), while KiLeR leverages sources out to $z = 1&#92;text&#123;–&#125;3$, extending the geometric lever arm to higher redshift and breaking the $w(z)$–$&#92;Omega&#95;&#123;&#92;rm DE&#125;$ degeneracy.
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_bao.png" | relative_url }}" alt="KiLeR与BAO的参数简并关系。Credit: Li et al. (2026)"><figcaption>KiLeR与BAO的参数简并关系。Credit: Li et al. (2026)</figcaption></figure>
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_bao.png" | relative_url }}" alt="Complementary parameter degeneracies between KiLeR and BAO. Credit: Li et al. (2026)"><figcaption>Complementary parameter degeneracies between KiLeR and BAO. Credit: Li et al. (2026)</figcaption></figure>
 
+In the $w&#95;0$–$w&#95;a$ plane, KiLeR and BAO contours intersect at a clear angle, and in the $w&#95;0$–$&#92;Omega&#95;&#123;&#92;rm DE&#125;$ plane they are nearly orthogonal. Adding the LRG2 lens bin lifts KiLeR+BAO to FoM = 201—double today's combined baseline. Consequently, pairing KiLeR with any single existing probe distinguishes the fiducial $w&#95;0w&#95;a$CDM model from $&#92;Lambda$CDM at $&#92;gtrsim 3&#92;sigma$, enabling probe-by-probe cross-checks to tell whether evolving dark energy is real physics or a systematic in one dataset.
 
-KiLeR和BAO在$w&#95;0$-$w&#95;a$平面上的简并方向夹角明显，而在$w&#95;0$-$&#92;Omega&#95;&#123;&#92;rm DE&#125;$平面上则几乎垂直，这使得他们的组合非常有效。如果加入一个额外的透镜样本，品质因子还能提高到201，相当于现有水平的2倍。与CMB的组合也是如此。这个限制能力使得KiLeR和任意一个其他探针的组合都足以用3$&#92;sigma$的水平区分输入的$w&#95;0w&#95;a$CDM模型和宇宙学常数模型，这能让我们逐一检验每个宇宙学探针，看看到底暗能量演化是真实的物理还是哪一个探针的系统误差。
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_cons.png" | relative_url }}" alt="Parameter constraints from KiLeR combined with CMB, BAO, and supernovae. Credit: Li et al. (2026)"><figcaption>Dark energy parameter constraints from KiLeR combined with CMB, BAO, and supernovae. Credit: Li et al. (2026)</figcaption></figure>
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_cons.png" | relative_url }}" alt="KiLeR与各种数据组合的参数约束。Credit: Li et al. (2026)"><figcaption>KiLeR与各种数据组合的参数约束。Credit: Li et al. (2026)</figcaption></figure>
+Finally, **KiLeR+CMB+BAO+SN reaches FoM = 298—a 192% improvement over CMB+BAO+SN (102).** If Roman-level kinematic lensing can be realized, KiLeR has the potential to become a major independent test of evolving dark energy.
 
+**Combining two twenty-year-old "niche" weak-lensing methods really does yield a potent dark energy probe**—sidestepping traditional weak-lensing systematics while delivering Stage-IV competitiveness. Like the Zhuangzi parable, both methods were anti-chapping salves stuck bleaching silk; paired together and pitched to Roman, they become a genuine weapon for cosmology.
 
-最后，KiLeR+CMB+BAO+SN 的 FoM 达到 298，相比 CMB+BAO+SN 的 102 提高约 192%。这个数字说明，如果 Roman 级别的 KL 测量能够实现，KiLeR 有潜力成为检验暗能量演化的重要独立输入。
+## From Paper to Focal Plane: Observing KiLeR
 
-**这意味着，把运动学透镜和切变比这两种二十多年历史的”边缘方法”结合起来，确实能够产生一个强有力的暗能量探针**，既规避了传统弱透镜的系统误差，又足以在Stage-IV的巡天中实现有竞争力的暗能量测量。这就像我们开头讲的寓言一样，这两种方法实际上都是“不龟手之药”，虽然目前被短板限制住了，但是结合起来就能取长补短，卖给Roman望远镜这位“吴王”，成为真刀真枪的暗能量探针了。
+**Beyond the baseline forecast, the paper quantifies engineering requirements for controlling systematics and outlines a concrete implementation roadmap.**
 
-## 从纸面到像平面：KiLeR的观测实现
+Because kinematic lensing relies on assumptions about disk kinematics—and galaxy evolution introduces warps, bars, mergers, and thick disks—real galaxies will violate ideal thin-disk assumptions. Moreover, Roman's slitless grism has modest spectral resolution ($R &#92;approx 400&#92;text&#123;–&#125;800$), so how many galaxies yield reliable kinematics must be verified directly. To quantify requirements, the paper maps KiLeR's FoM across varying statistical and systematic error budgets.
 
-**这篇论文不止是做了一个基准预测，还对 KiLeR 的观测实现和系统误差控制提出了具体的要求，也提出了建议的技术路线。**
-
-由于运动学透镜的测量依赖于对星系运动学状态的假设，而如前所述，有大量的来自星系形成和演化的物理过程会影响星系的形态和运动学结构，破坏这些假设，从而引入系统误差。除此之外，Roman的无缝光谱数据光谱分辨率介于$400&#92;sim 800$之间，在这个分辨率下，到底能在多少星系上得到可靠的运动学测量，也是一个需要实测验证的关键问题。文章为了把对这些误差进行控制的工程要求量化，探索了不同统计误差和系统误差水平下 KiLeR 的暗能量测量能力，来提出KiLeR方法用在Roman巡天数据上的科学需求。
-
-为了统一处理各种运动学透镜测量和校准的系统误差，论文把观测切变写成标准弱透镜校准形式：
+Adopting the standard weak-lensing calibration parameterization:
 
 $$
 \gamma_{\rm obs}=(1+m)\gamma_{\rm true}+c+\mathcal{N}(0,\sigma_\gamma^2)+\mathcal{O}(\gamma_{\rm true}^2).
 $$
 
-这里 $c$ 是加性偏差，$m$ 是乘性偏差，$&#92;sigma&#95;&#92;gamma$ 是 KL 有效形状噪声。全局加性偏差可以通过每个源红移层平均切变为零的条件消去；乘性偏差更关键，因为它直接放缩切变信号。各种误差，包括测量的统计误差和各种假设被破坏引入的系统误差，在这个框架下都被重新打包成“有效形状噪声”$&#92;sigma&#95;&#92;gamma$和乘性偏差$m$，从而可以直接用来评估对暗能量测量的影响。
+Global additive bias $c$ is removed by enforcing zero mean shear per source bin; multiplicative bias $m$ is more critical because it rescales the signal. In this framework, both measurement noise and astrophysical model violations fold into an effective shape noise $&#92;sigma&#95;&#92;gamma$ and multiplicative bias $m$.
 
-KiLeR 对乘性偏差有一定自校准能力。若 $m$ 对所有源红移层都是常数，那么在切变比中分子分母的 $(1+m)$ 会抵消。真正需要处理的是随源红移变化的 $m(z&#95;s)$。论文指出，$m(z&#95;s)$ 只依赖源红移，而宇宙学 KiLeR 信号还强烈依赖透镜红移；从低红移透镜到高红移透镜，KiLeR 信号动态范围可从约 0.1 增至大于 2。这种不同的红移依赖使 KiLeR 可以部分区分校准污染和宇宙学信号。
+KiLeR possesses built-in self-calibration against $m$. A redshift-independent $m$ cancels identically between numerator and denominator of the shear ratio. Only redshift-dependent $m(z&#95;s)$ survives—and because $m(z&#95;s)$ depends solely on source redshift while the cosmological KiLeR signal varies strongly with lens redshift (spanning a dynamic range from ~0.1 to >2 across lens bins), KiLeR can partially separate calibration bias from cosmology. Under uninformative priors, however, standalone KiLeR constrains $&#92;Delta m$ only to ~0.5%, and without external calibration, KiLeR+BAO requires the extra LRG2 lens bin to clearly outperform BAO alone.
 
-不过，自校准也有代价。基准设置下，KiLeR 单独只能把 $&#92;Delta m$ 约束到约 0.5%。若完全没有外部校准，KiLeR+BAO 需要加入额外 LRG2 透镜样本 才能明显优于 BAO 单独结果。
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_m_selcal.png" | relative_url }}" alt="Self-calibration posteriors on multiplicative shear bias m_i for 4-lens-bin (black) and 5-lens-bin (orange) KiLeR under flat priors. Credit: Li et al. (2026)"><figcaption>KiLeR self-calibration of multiplicative bias $m&#95;i$ for 4 lens bins (black) and 5 lens bins (orange) under flat priors $m&#95;i &#92;in &#92;mathcal&#123;U&#125;(-1,1)$. Credit: Li et al. (2026)</figcaption></figure>
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_m_selcal.png" | relative_url }}" alt="KiLeR对乘性偏差的自校准能力。图中黑色和橙色轮廓分别是4个透镜分格的 KiLeR和5个透镜分格的 KiLeR分别在$m_i\in \mathcal{U}(-1,1)$的无信息先验下，对乘性偏差约束的后验分布结果。Credit: Li et al. (2026)"><figcaption>KiLeR对乘性偏差的自校准能力。图中黑色和橙色轮廓分别是4个透镜分格的 KiLeR和5个透镜分格的 KiLeR分别在$m_i\in \mathcal{U}(-1,1)$的无信息先验下，对乘性偏差约束的后验分布结果。Credit: Li et al. (2026)</figcaption></figure>
+Adding external calibration dramatically strengthens constraints. If $&#92;Delta m$ is calibrated to $&#92;sim 10^&#123;-4&#125;$, KiLeR (+BAO) suffers virtually no FoM loss; at $&#92;sim 10^&#123;-3&#125;$, standalone KiLeR degrades quickly, while KiLeR+BAO degrades much more gradually and still comfortably beats BAO alone.
 
+<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_err.png" | relative_url }}" alt="Sensitivity of KiLeR and KiLeR+BAO FoM to statistical error scaling (top) and multiplicative bias calibration prior width Delta m (bottom). Credit: Li et al. (2026)"><figcaption>Sensitivity of KiLeR (+BAO) Figure-of-Merit to statistical error scaling (top) and multiplicative bias calibration uncertainty $&#92;Delta m$ (bottom). Credit: Li et al. (2026)</figcaption></figure>
 
-如果加入外部校准，KiLeR 的暗能量测量能力会有显著提升。论文发现，如果 $&#92;Delta m$ 的外部校准误差控制在约 $10^&#123;-4&#125;$ 量级，那么 KiLeR (+BAO) 的限制能力几乎没有损失；如果 $&#92;Delta m$ 的外部校准误差放大到约 $10^&#123;-3&#125;$ 量级，那么 KiLeR 的限制能力会迅速退化，但 KiLeR+BAO 的限制能力退化得相对较慢，仍然能明显优于 BAO 单独的结果。
+**In practical terms, Roman-like KiLeR requires multiplicative bias calibration at the $&#92;Delta m &#92;sim 10^&#123;-3&#125;$ level to avoid serious FoM degradation.** That is looser than Roman's science requirement for traditional weak lensing, though tighter than current ground-based DES Y6 calibration—a real but concrete engineering target.
 
-<figure class="blog-fig"><img src="{{ "/images/blog/kiler/kiler_err.png" | relative_url }}" alt="KiLeR(+BAO)对系统误差和统计误差的敏感度。图中纵轴是品质因子，横轴在上图是统计误差缩放因子，而在下图是乘性偏差校准误差的大小，具体体现为 $\Delta m$ 的高斯先验宽度。Credit: Li et al. (2026)"><figcaption>KiLeR(+BAO)对系统误差和统计误差的敏感度。图中纵轴是品质因子，横轴在上图是统计误差缩放因子，而在下图是乘性偏差校准误差的大小，具体体现为 $\Delta m$ 的高斯先验宽度。Credit: Li et al. (2026)</figcaption></figure>
+Statistical errors scale roughly as $&#92;frac&#123;&#92;sigma&#95;&#92;gamma&#125;&#123;&#92;sqrt&#123;n&#95;g A&#125;&#125;$ in the shape-noise-dominated regime. Inflating statistical errors by $1.5&#92;times$ (equivalent to $&#92;sigma&#95;&#92;gamma = 0.053$ or $n&#95;g = 1.8&#92;;&#92;mathrm&#123;arcmin&#125;^&#123;-2&#125;$) drops standalone KiLeR to roughly BAO-level FoM; yet even at $4&#92;times$ larger statistical errors ($n&#95;g = 0.25&#92;;&#92;mathrm&#123;arcmin&#125;^&#123;-2&#125;$ at fixed $&#92;sigma&#95;&#92;gamma$), KiLeR+BAO still clearly outperforms BAO alone. Even under pessimistic scenarios, KiLeR adds valuable information.
 
+**Crucially, KiLeR does not require building software from scratch.** Stage-III weak-lensing surveys already built forward-modeling shape estimators like `lensfit` and `ngmix`, while JWST spurred rapid development of forward-modeling slitless kinematics tools like `geko`. Combining those two toolkits into a slitless kinematic-lensing pipeline is entirely achievable.
 
-**综合这些结果，论文给出的实用要求是，Roman-like KiLeR 需要约 $&#92;Delta m&#92;sim10^&#123;-3&#125;$ 量级的乘性偏差校准，以避免 FoM 明显退化。**这个要求比传统 Roman 科学需求文档中对传统弱透镜的切变校准要求宽松，但是比现在的地基弱透镜校准结果 DES Y6 的要求高不少，仍然是一个必须正面解决的技术指标。
+Similarly, response-based shear calibration methods such as `metacal` and `anacal` can be adapted directly: a Roman slitless spectrum is effectively a 2D image with a wavelength-dependent PSF. Applying artificial shear simultaneously to imaging and dispersed spectra measures the pipeline's shear response, porting weak-lensing calibration directly to kinematic lensing.
 
-统计误差同样重要。在形状噪声主导时，误差大致按$&#92;frac&#123;&#92;sigma&#95;&#92;gamma&#125;&#123;&#92;sqrt&#123;n&#95;g A&#125;&#125;$缩放。论文发现，如果基准统计误差放大到 1.5 倍，也就是等价于 $&#92;sigma&#95;&#92;gamma=0.053$ 或 $n&#95;g=1.8&#92; &#123;&#92;rm arcmin&#125;^&#123;-2&#125;$，KiLeR 单独 FoM 会下降到与 BAO 类似的水平。但一直到统计误差放大到约 4 倍，相当于形状噪声不变的情况下源密度下降到 $n&#95;g=0.25&#92; &#123;&#92;rm arcmin&#125;^&#123;-2&#125;$，KiLeR+BAO 的 限制仍然明显优于 BAO 单独的结果。这说明 KiLeR 在非常不乐观的情况下仍然能对暗能量测量提供有价值的补充信息，但要充分发挥它的潜力，统计误差必须得到控制。在子图中，作者展示了不同统计误差缩放因子对应的具体$&#92;sigma&#95;&#92;gamma$和$n&#95;g$的数值，供后续的样本选择测量参考。
+The steeper challenge is realistic end-to-end simulations—analogous to COSMODC2's central role in weak-lensing validation. High-fidelity Roman slitless simulations are essential to test target selection, measurement, and calibration. Fortunately, those simulations serve galaxy clustering, peculiar velocities, and emission-line galaxy science as well, making them shared survey infrastructure rather than a KiLeR-only cost.
 
-**技术路线方面，论文强调 KiLeR 并不需要从零建立所有工具。**第三代弱透镜巡天已经发展出大量正向建模形状测量工具，例如 `lensfit`和`ngmix`。而 JWST 升空以来，无缝光谱正向建模的工具也在飞速发展，例如 `geko` 就是专门从无缝光谱中重构星系运动学结构的工具。不难想象，我们只需要把这两类已有的工具结合起来，就能发展出一套适用于无缝光谱数据的运动学透镜测量管线了——这绝非不可能实现的任务。
+Looking beyond Roman, both Euclid and CSST will deliver wide-field space imaging and slitless spectroscopy. Though shallower and lower-resolution than Roman, their larger footprints partly offset statistical losses, and CSST's UV/optical coverage provides valuable low-redshift complementarity. On the ground, high-fiber-density multi-object spectrographs (JUST, MUST, Spec-S5, WST) targeting dense galaxy clusters often have spare fibers—an ideal piggyback channel for KiLeR's modest source-density needs. And outside the optical/infrared, kinematic lensing was originally conceived for radio astronomy: next-generation radio surveys like DSA and SKA will provide spatially and spectrally resolved low-redshift HI kinematics, offering another complementary sample right where dark energy dominates.
 
-此外，目前弱透镜校准的最优方法是基于响应的切变校准方法，例如 `metacal` 和 `anacal`。Roman 的无缝光谱可以被看作带有颜色依赖 PSF 的二维图像；如果对图像和光谱同时施加人工切变，就可以测量运动学透镜测量管线的切变响应，从而允许我们套用为弱透镜开发的校准工具来实现运动学透镜的剪切校准。
+## Summary
 
-更大的挑战在于逼真的成像仿真模拟。正如成像模拟在弱引力透镜工具开发与管线验证中的中心地位（想想有多少人在 COSMODC2 上工作！）一样，我们同样需要高质量的 Roman 无缝光谱仿真数据，来评估从选源、测量到校准的完整过程。好在这类模拟不只服务 KiLeR，也服务星系成团性、本动速度和发射线星系科学，因此具有共享基础设施价值，不是为了 KiLeR 而额外产生的开发成本。
-
-展望 Roman 之后，Euclid 和 CSST 都将提供大面积空间成像与无缝光谱数据。它们都比 Roman 更浅、光谱分辨率更低，但面积更大，统计误差上的劣势不一定很大；CSST 的紫外和光学覆盖对于 Euclid 和 Roman 来说是重要的低红移补充数据。多目标光谱仪巡天也可以通过后随观测扩展 KiLeR 样本，例如 JUST、 MUST、Spec-S5、WST 等高光纤密度设备，在星系团之类的密集天区追求高密度的时候，会有大量多余光纤。由于 KiLeR 所需源数密度相对较低，KiLeR 目标星系正好可以在这种情况下作为填充空余光纤的替补。在光学/红外巡天之外，不要忘了运动学透镜一开始是为了射电观测提出的，DSA 和 SKA 这种下一代射电巡天可以提供红移较低的光谱分辨、空间分辨的 HI 数据，同样可以用来进行运动学透镜研究，在暗能量影响很大的低红移提供另一类互补样本。
-
-## 总结
-
-**这篇文章把两种有些年头的弱引力透镜方法，切变比和运动学透镜，结合起来形成了一个新的暗能量探针 KiLeR，论证了它的物理动机、限制能力、工程需求和具体实现路线。**虽然这些讨论离真正的观测实现还有一段距离，但是从提出一个新方法的角度看已经比较全面了。作者费了不少劲在论证这个方法的可行性和较低的开发成本，使得文章的后一半看起来不像是科学论文，而更像是一个 proposal。希望这种新的方法真的能在观测数据上实现，给我们带来更多的关于暗能量的测量吧！
+**This paper combines two decades-old weak-lensing techniques—shear ratios and kinematic lensing—into a new geometric dark energy probe, KiLeR, laying out its physical motivation, constraining power, systematic requirements, and observational roadmap.** While real on-sky implementation still lies ahead, it is an unusually thorough blueprint for a newly proposed probe—so much so that the second half reads almost like an observing proposal. Hopefully it makes the leap onto real data and gives us a fresh, independent window into dark energy.
 
 ***
 
-本账号“坐镜观天”是一个天文学术、科普公众号，主要发布 arxiv 最新天文论文的原创解读，翻译英文的学术新闻以及 Astrobites 科普文章。定位是让有一定天文学背景知识的本科生、研究生能读懂。目标是做中文世界的 Astrobites。欢迎大家关注！
+*Originally published on the astronomy popular-science WeChat account "Zuojing Guantian" (坐镜观天), which shares original explainers of recent arXiv astrophysics papers for undergraduate and graduate students with a background in astronomy.*

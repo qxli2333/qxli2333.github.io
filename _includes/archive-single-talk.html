@@ -1,4 +1,5 @@
 {% include base_path %}
+{% assign current_lang = page.lang | default: "en" %}
 
 {% if post.id %}
   {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
@@ -10,10 +11,18 @@
   <article class="talk-item" itemscope itemtype="http://schema.org/CreativeWork">
     <div class="talk-item__date">
       {% if post.date %}
-        {% if post.date_precision == 'month' %}
-          {{ post.date | date: '%b %Y' }}
+        {% if current_lang == 'zh' %}
+          {% if post.date_precision == 'month' %}
+            {{ post.date | date: '%Y年%-m月' }}
+          {% else %}
+            {{ post.date | date: '%Y年%-m月%-d日' }}
+          {% endif %}
         {% else %}
-          {{ post.date | date: '%b %d, %Y' }}
+          {% if post.date_precision == 'month' %}
+            {{ post.date | date: '%b %Y' }}
+          {% else %}
+            {{ post.date | date: '%b %d, %Y' }}
+          {% endif %}
         {% endif %}
       {% endif %}
     </div>

@@ -3,12 +3,13 @@ layout: default
 ---
 
 {% include base_path %}
+{% assign current_lang = page.lang | default: "en" %}
 
 {% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
   {% include page__hero.html %}
 {% endif %}
 
-{% if page.url != "/" and site.breadcrumbs %}
+{% if page.url != "/" and page.url != "/zh/" and site.breadcrumbs %}
   {% unless paginator %}
     {% include breadcrumbs.html %}
   {% endunless %}
@@ -31,44 +32,52 @@ layout: default
             <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
         {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
+          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {% if current_lang == 'zh' %}更新于：{% else %}{{ site.data.ui-text[site.locale].date_label | default: "Published:" }}{% endif %}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{% if current_lang == 'zh' %}{{ page.modified | date: "%Y年%-m月%-d日" }}{% else %}{{ page.modified | date: "%B %d, %Y" }}{% endif %}</time></p>
         {% endif %}
         
-        {% if page.collection == 'publications' %}
+        {% if page.collection == 'publications' or page.collection == 'publications_zh' %}
           <div class="pub-meta-box">
             {% if page.venue or page.date %}
               <p>
-                {% if page.pub_type == "1_first_author" %}<span class="ui-badge ui-badge--accent">First Author</span> {% elsif page.pub_type == "2_selected" %}<span class="ui-badge ui-badge--teal">Selected</span> {% endif %}
-                {% if page.venue %}Published in <em>{{ page.venue }}</em>{% if page.date %}, {{ page.date | date: "%Y" }}{% endif %}{% elsif page.date %}{{ page.date | date: "%Y" }}{% endif %}
+                {% if page.pub_type == "1_first_author" %}
+                  <span class="ui-badge ui-badge--accent">{% if current_lang == 'zh' %}第一作者{% else %}First Author{% endif %}</span>
+                {% elsif page.pub_type == "2_selected" %}
+                  <span class="ui-badge ui-badge--teal">{% if current_lang == 'zh' %}代表作{% else %}Selected{% endif %}</span>
+                {% endif %}
+                {% if current_lang == 'zh' %}
+                  {% if page.venue %}发表于 <em>{{ page.venue }}</em>{% if page.date %}，{{ page.date | date: "%Y" }}{% endif %}{% elsif page.date %}{{ page.date | date: "%Y" }}{% endif %}
+                {% else %}
+                  {% if page.venue %}Published in <em>{{ page.venue }}</em>{% if page.date %}, {{ page.date | date: "%Y" }}{% endif %}{% elsif page.date %}{{ page.date | date: "%Y" }}{% endif %}
+                {% endif %}
               </p>
             {% endif %}
             {% if page.citation %}
               <p>{{ page.citation }}</p>
             {% endif %}
             {% if page.annotation %}
-              <p><strong>Contribution:</strong> {{ page.annotation }}</p>
+              <p><strong>{% if current_lang == 'zh' %}主要贡献：{% else %}Contribution:{% endif %}</strong> {{ page.annotation }}</p>
             {% endif %}
             {% if page.paperurl %}
-              <p><a class="ui-btn ui-btn--sm ui-btn--primary" href="{{ page.paperurl }}" target="_blank" rel="noopener">Download Paper</a></p>
+              <p><a class="ui-btn ui-btn--sm ui-btn--primary" href="{{ page.paperurl }}" target="_blank" rel="noopener">{% if current_lang == 'zh' %}下载论文{% else %}Download Paper{% endif %}</a></p>
             {% endif %}
           </div>
         {% else %}
           {% if page.collection == 'teaching' %}
             <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
           {% elsif page.venue and page.date %}
-            <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-          {% elsif page.collection == 'blog' %}
+            <p>{% if current_lang == 'zh' %}发表于{% else %}Published in{% endif %} <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+          {% elsif page.collection == 'blog' or page.collection == 'blog_zh' %}
           {% elsif page.date %}
-            <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
+            <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {% if current_lang == 'zh' %}发布于：{% else %}{{ site.data.ui-text[site.locale].date_label | default: "Published:" }}{% endif %}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{% if current_lang == 'zh' %}{{ page.date | default: "1900-01-01" | date: "%Y年%-m月%-d日" }}{% else %}{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}{% endif %}</time></p>
           {% endif %}
           {% if page.citation %}
             <p>{{ page.citation }} </p>
           {% endif %}
           {% if page.annotation %}
-            <p><strong>Contribution:</strong> {{ page.annotation }}</p>
+            <p><strong>{% if current_lang == 'zh' %}主要贡献：{% else %}Contribution:{% endif %}</strong> {{ page.annotation }}</p>
           {% endif %}
           {% if page.paperurl %}
-            <p>Download <a href="{{ page.paperurl }}"><u>here</u></a></p>
+            <p>{% if current_lang == 'zh' %}下载 <a href="{{ page.paperurl }}"><u>链接</u></a>{% else %}Download <a href="{{ page.paperurl }}"><u>here</u></a>{% endif %}</p>
           {% endif %}
         {% endif %}
     
@@ -77,7 +86,7 @@ layout: default
 
       <section class="page__content" itemprop="text">
         {{ content }}
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{% if current_lang == 'zh' %}直达链接{% else %}{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}{% endif %}</a></div>{% endif %}
       </section>
 
       <footer class="page__meta">
@@ -101,7 +110,7 @@ layout: default
   {% if page.id and page.related and site.related_posts.size > 0 %}
     <div class="page__related">
       {% if site.data.ui-text[site.locale].related_label %}
-        <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
+        <h4 class="page__related-title">{% if current_lang == 'zh' %}相关推荐{% else %}{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}{% endif %}</h4>
       {% endif %}
       <div class="grid__wrapper">
         {% for post in site.related_posts limit:4 %}

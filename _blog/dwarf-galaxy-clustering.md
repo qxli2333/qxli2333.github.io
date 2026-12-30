@@ -1,103 +1,92 @@
 ---
-title: "矮星系成团性之谜：暗物质自相互作用的迹象？"
+title: "The Mystery of Dwarf Galaxy Clustering: A Sign of Self-Interacting Dark Matter?"
 permalink: /blog/dwarf-galaxy-clustering/
 blog_date: "2025-04-08"
+lang: en
 ---
 
-**标题**：Unexpected clustering pattern in dwarf galaxies challenges formation models （矮星系的意料之外的成团模式挑战星系形成模型）
+**Title**: Unexpected clustering pattern in dwarf galaxies challenges formation models
 
-**作者**：Ziwen Zhang（张子文），Yangyao Chen（陈洋遥）, Yu Rong（容昱）, Huiyuan Wang（王慧元）, Houjun Mo（莫厚俊）, Xiong Luo（罗雄）, Hao Li（李昊）
+**Authors**: Ziwen Zhang, Yangyao Chen, Yu Rong, Huiyuan Wang, Houjun Mo, Xiong Luo, Hao Li
 
-**第一作者单位**：中科大天文系
+**Lead Institution**: Department of Astronomy, University of Science and Technology of China (USTC)
 
-**Arxiv号**：2504.03305
+**arXiv**: 2504.03305
 
-**状态**：《Nature》已接收，即将发表
+**Status**: Accepted by *Nature*
 
-**摘要**：星系的关联函数是研究宇宙学、星系形成及暗物质性质的基本工具。已有充分证据表明，质量更大、颜色更红且更致密的星系往往在空间上表现出更强的聚集性。这些结果可以通过不同质量和形成历史的冷暗物质（CDM）晕中星系形成理论来解释。本文报道了一个意外发现：**孤立、弥散且呈蓝色的矮星系展现出异常强烈的大尺度聚集现象，其强度可与大质量星系群相当，但远超其晕质量预期的水平**。我们的分析表明，这种强聚集性仅当假设更弥散的矮星系形成于年龄较老的低质量晕时，才与标准$\Lambda$CDM宇宙学模拟中观测到的暗晕聚集偏袒（halo clustering bias）相符。**现有$\Lambda$CDM框架下的星系演化模型均无法重现该模式**，这一发现为寻找更合理的模型提供了新线索。**我们的结果可以通过假设自相互作用暗物质得到很好解释，表明该理论方案应被严肃考虑。**
+**Abstract**: The galaxy correlation function is a fundamental tool for studying cosmology, galaxy formation, and the nature of dark matter. It is well established that more massive, redder, and more compact galaxies generally exhibit stronger spatial clustering, which can be explained by galaxy formation inside cold dark matter (CDM) halos of different masses and formation histories. Here we report an unexpected discovery: **isolated, diffuse, blue dwarf galaxies display remarkably strong large-scale clustering—comparable to massive galaxy groups and far exceeding what their halo masses would predict**. Our analysis shows that this strong clustering matches the halo clustering bias in standard $&#92;Lambda$CDM simulations only if more diffuse dwarfs form inside older low-mass halos. **Existing galaxy evolution models within the $&#92;Lambda$CDM framework fail to reproduce this pattern**, providing a vital clue toward better models. **Our findings can be well explained by self-interacting dark matter (SIDM), indicating that this scenario deserves serious consideration.**
 
-## 背景
-### 星系的大尺度成团性（Galaxy clustering）
-如果用一句话概括现代的星系形成理论，我想会是“**星系在暗物质晕中形成，其演化受到黑洞、超新星等内因与暗晕、大尺度结构等外因的调控**”。自从星系天文学和宇宙学一同诞生已有百年，星系天文学从理论和观测上都借用了一些宇宙学的工具，其中就包括星系的成团性测量。在宇宙学的扰动理论里，暴涨留下的原初密度涨落在引力的作用下开始增长，直到形成各种各样的大尺度结构，包括球对称的暗晕（dark matter halo），轴对称的纤维（filament）和片（sheet），如图1所示。结构从小尺度开始形成，最初是小的暗晕，然后它们并合成大的暗晕，这个过程中也伴随着星系的形成和并合。这就是**等级成团**。由于宇宙的原初密度可以看成一个随机场，我们就可以用随机场的统计工具——**关联函数**和功率谱——来研究它们。
+## Background
+### Large-Scale Galaxy Clustering
+If we had to summarize modern galaxy formation theory in one sentence, it might be: **"Galaxies form inside dark matter halos, and their evolution is governed by internal processes (such as black holes and supernovae) alongside external factors (their host halos and large-scale structure)."** Since extragalactic astronomy and cosmology grew up together over the past century, galaxy evolution has borrowed key statistical tools from cosmology, including galaxy clustering. In cosmological perturbation theory, primordial density fluctuations left by inflation grow under gravity into the cosmic web—spherical dark matter halos, filaments, and sheets (Figure 1). Structure forms hierarchically from small scales up: small halos merge into larger ones, accompanied by galaxy formation and mergers. Because the primordial density field can be treated as a random field, we study it using random-field statistics—specifically the **correlation function** and power spectrum.
 
-<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/01.jpg" | relative_url }}" alt="图1：斯隆数字巡天SDSS看到的宇宙大尺度结构。图: SDSS"><figcaption>图1：斯隆数字巡天SDSS看到的宇宙大尺度结构。图: SDSS</figcaption></figure>
+<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/01.jpg" | relative_url }}" alt="Figure 1: Large-scale structure mapped by the Sloan Digital Sky Survey (SDSS). Credit: SDSS."><figcaption>Figure 1: The cosmic web as mapped by the Sloan Digital Sky Survey (SDSS). Credit: SDSS.</figcaption></figure>
 
+While the two-point correlation function is defined slightly differently for discrete galaxies versus continuous matter density, the underlying idea is identical. For galaxies, $&#92;xi&#95;&#123;gg&#125;(r)$ measures the excess probability of finding a galaxy pair separated by distance $r$ relative to a uniform random distribution (where $&#92;xi = 0$ on all scales). Because galaxies are clustered, $&#92;xi&#95;&#123;gg&#125;$ is large on small scales and falls off on large scales.
 
-两点关联函数对星系和对物质密度有不同的定义，但是它们的本质是相同的。对于星系，关联函数$\xi\_{gg}$定义为**一对星系（pair）之间距离的分布函数**。它告诉我们，在样本里随机挑选两个星系，它们之间的距离可能是多少。均匀分布的情况下，在各个尺度上关联函数都是0。而星系的分布是**成团**的，于是我们就会看到小尺度的关联函数大，而大尺度的关联函数小。
+<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/02.png" | relative_url }}" alt="Figure 2: Uniform, clustered, and dispersed spatial point distributions."><figcaption>Figure 2: Illustration of uniform, clustered, and dispersed spatial distributions.</figcaption></figure>
 
-<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/02.png" | relative_url }}" alt="图2：均匀、成团和分散的三种随机分布。"><figcaption>图2：均匀、成团和分散的三种随机分布。</figcaption></figure>
+Galaxy clustering is tightly tied to the clustering of the underlying matter density field. For matter, the correlation function is the mean product of overdensities $&#92;delta = (&#92;rho - &#92;bar&#123;&#92;rho&#125;)/&#92;bar&#123;&#92;rho&#125;$ separated by distance $r$: $&#92;xi&#95;&#123;mm&#125;(r) = &#92;langle &#92;delta(&#92;mathbf&#123;x&#125;)&#92;delta(&#92;mathbf&#123;x&#125;+&#92;mathbf&#123;r&#125;) &#92;rangle$. On large scales, the two are directly proportional:
 
-星系的**关联函数**反映的就是它们的**成团性**。而星系的成团性和它们背后的物质密度分布的成团性有密切的关系。对物质密度而言，关联函数定义为给定距离两点的**过密度**（即密度相对于平均密度的变化$\delta=(\rho-\bar{\rho})/\bar{\rho}$）乘积的均值$\xi\_{mm}(r)=\langle\delta(x)\delta(x+r)\rangle$。可以看到，物质密度关联函数越大的尺度，物质密度就越大，星系的数密度也越大，星系也就更密集，星系的关联函数也就越大。这两者有一个正比关系：
-$$\xi_{gg}=b_g^2\xi_{mm}$$
-这两者之间的系数$b\_g$就是星系的偏袒（bias）。**一般来说，星系的分布比物质的分布更加聚集，也就是bias一般大于1**. 这是因为，只有密度足够高的地方才能形成暗物质晕，进而形成星系。在下面的图中，物质的分布有各种各样的结构，但如果只看暗物质晕，那就只有高密度的地方可以看到，并且它们的分布更加聚集。
+$$\xi_{gg} = b_g^2 \xi_{mm}$$
 
-<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/03.png" | relative_url }}" alt="图3：数值模拟中的大尺度结构。左图：物质分布，右图：暗晕分布。图：Cooray &amp; Sheth (2002)"><figcaption>图3：数值模拟中的大尺度结构。左图：物质分布，右图：暗晕分布。图：Cooray &amp; Sheth (2002)</figcaption></figure>
+where $b&#95;g$ is the **galaxy bias**. **In general, galaxies are more strongly clustered than the overall matter distribution ($b&#95;g &#62; 1$)**, because halos—and hence galaxies—form preferentially in peaks of the density field (Figure 3).
 
-<u>一般来说，对于给定的星系属性和红移，bias是一个常数，几乎不会随尺度变化。而星系属性和bias的关系，则是我们利用关联函数这一宇宙学工具研究星系属性的切入点。</u>
+<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/03.png" | relative_url }}" alt="Figure 3: Large-scale structure in a simulation showing matter (left) vs. halos (right). Credit: Cooray & Sheth (2002)."><figcaption>Figure 3: Large-scale structure in simulations. Left: matter distribution; right: dark matter halos. Credit: Cooray &amp; Sheth (2002).</figcaption></figure>
 
-### 星系的组装偏袒（Assembly bias）
-决定星系偏袒的最主要因素，是星系所在暗晕的质量。我们可以从经典的Press-Schecter范式中推导出暗晕质量和偏袒的关系，也可以从纯引力的N体数值模拟得到，但结论是一致的：
-- **星系所在暗晕质量越大，其偏袒也就越大**
+On large scales, $b&#95;g$ for a given galaxy population and redshift is nearly scale-independent, and studying how $b&#95;g$ depends on galaxy properties provides a powerful bridge between cosmology and galaxy physics.
 
-因此，我们可以通过测量星系在大尺度上的成团性（也就是关联函数），然后把它和宇宙学模型预言的物质的关联函数比较，计算出星系样本的偏袒，再利用暗晕质量-偏袒的关系，测出星系所在暗晕的质量。自SDSS巡天的数据释放以来，人们已经通过大量的成团性研究，建立了**星系-暗晕关联**的基础。
+### Assembly Bias
+The primary determinant of galaxy bias is host halo mass. Both analytic models (the Press–Schechter formalism) and $N$-body simulations agree:
+- **More massive halos have higher clustering bias.**
 
-但是，后来人们发现，在数值模拟里面，除了暗晕质量之外，还有其他因素影响星系的大尺度成团性。比如暗晕是致密还是弥散（浓度concentration），暗晕形成得早还是晚（halo formation time），暗晕所在的大尺度环境等。这些在暗晕质量之外的因素引起的偏袒，因为和暗晕如何被组装起来的有关，就被叫做组装偏袒（assembly bias）。尽管组装偏袒在数值模拟里已经司空见惯，但在观测数据上探测它，长期以来都处于模糊不清的状态。尽管有一些工作主张探测到了组装偏袒，但是因为这个信号通常都非常微弱，而要探测它往往就需要让两个样本的暗晕质量一致，这也很不容易。所以目前还缺乏受到学界广泛认可的探测。
+By measuring large-scale galaxy clustering, comparing it to the theoretical matter correlation function to extract $b&#95;g$, and using the halo mass–bias relation, astronomers can infer host halo masses—laying the foundation of the **galaxy–halo connection** since the advent of SDSS.
 
+However, simulations later revealed that halo bias does not depend *solely* on halo mass: halo concentration, formation time, and environment also matter. Because these secondary properties reflect how a halo was assembled, this effect is called **assembly bias**. Although ubiquitous in simulations, cleanly detecting assembly bias in observations has remained notoriously elusive—the signal is subtle, and ensuring two observational samples have identical halo masses is difficult.
 
-## 弥散矮星系神奇的成团性
+## The Surprising Clustering of Diffuse Dwarf Galaxies
+Dwarf galaxies are the building blocks of larger galaxies in hierarchical formation and a key laboratory for testing $&#92;Lambda$CDM. While dwarf galaxy research has boomed in recent years, most work has focused on small-scale internal properties rather than large-scale clustering.
 
-我们在本账号近期的文章里已经多次介绍了矮星系。它们是质量较小的星系，在我们前面介绍的等级成团的星系形成理论中，它们是组成更大的星系的砖石，并且在检验$\Lambda$CDM宇宙学和等级成团星系形成理论上一直具有重要的作用。近年来，虽然矮星系的研究持续火热，但大部分研究更关注的是其小尺度的属性，测量其成团性的并不多。
+<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/04.jpg" | relative_url }}" alt="The famous ultra-diffuse dwarf galaxy NGC 1052-DF2. Credit: NASA, ESA, and P. van Dokkum."><figcaption>The famous ultra-diffuse dwarf galaxy NGC 1052-DF2. Credit: NASA, ESA, and P. van Dokkum.</figcaption></figure>
 
-<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/04.jpg" | relative_url }}" alt="著名的超弥散矮星系NGC1052-DF2。图：NASA, ESA, and P. van Dokkum"><figcaption>著名的超弥散矮星系NGC1052-DF2。图：NASA, ESA, and P. van Dokkum</figcaption></figure>
+Using the well-tested SDSS DR7 Main Galaxy Sample ($z &#60; 0.2$), Zhang et al. selected **isolated** (central), **late-type** (disk/spiral), **blue** (star-forming) dwarf galaxies, and split them by **stellar surface mass density ($&#92;Sigma&#95;&#42;$)** into compact (high $&#92;Sigma&#95;&#42;$), diffuse (low $&#92;Sigma&#95;&#42;$), and two intermediate subsamples before measuring their clustering.
 
+<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/05.png" | relative_url }}" alt="Figure 4 (Original Fig. 1): Projected cross-correlation functions and relative bias vs. stellar surface mass density and halo mass."><figcaption>Figure 4 (Original paper Fig. 1): (a) Projected cross-correlation functions for the subsamples; (b) relative bias vs. stellar surface mass density for the main and complete subsamples; (c) relative bias vs. halo mass.</figcaption></figure>
 
-这篇文章从久经考验的SDSS DR7（斯隆数字巡天第7次数据发布，主要内容是测光巡天和红移0.2以下的主星系样本Main Galaxy Sample的光谱数据）星系表中选择**孤立**（中央）、**晚型**（盘状、旋涡、棒旋）、**蓝色**（恒星形成）的矮星系。然后，他们按照**恒星质量面密度$\Sigma\_\*$** 把这些矮星系分成致密（高面密度），弥散（低面密度）和两个中间样本，测量了它们的成团性。
+The result was astonishing: at nearly identical stellar masses, dwarf galaxies of different surface densities showed dramatically different clustering bias. **Lower surface density meant much stronger clustering. For the most diffuse sample (largely meeting the criteria for ultra-diffuse galaxies, UDGs), the relative bias reached levels comparable to massive galaxy groups with halo masses $&#62; 10^&#123;13&#125;&#92;,M&#95;&#92;odot$!** Yet two independent halo-mass estimates (from the stellar-to-halo mass relation and HI gas dynamics) confirmed that all these dwarfs live in halos below $10^&#123;11.5&#125;&#92;,M&#95;&#92;odot$, with minimal difference across subsamples—in fact, the more diffuse (more strongly clustered) dwarfs had *slightly lower* halo masses.
 
-<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/05.png" | relative_url }}" alt="图4：原论文图1. 子图a展示了不同样本的投影互关联函数，子图b展示了主样本和完备子样本的相对偏袒和恒星质量面密度的关系，子图c展示了不同样本的相对偏袒和暗晕质量的关系。"><figcaption>图4：原论文图1. 子图a展示了不同样本的投影互关联函数，子图b展示了主样本和完备子样本的相对偏袒和恒星质量面密度的关系，子图c展示了不同样本的相对偏袒和暗晕质量的关系。</figcaption></figure>
+This runs completely counter to conventional intuition and demands a physical mechanism beyond halo mass.
 
-这个结果非常出人意料：在恒星质量基本一致的情况下，面密度不同的矮星系表现出了完全不一样的偏袒。**面密度越小的矮星系，其空间分布更聚集，偏袒越大。在最弥散的样本（基本都符合超弥散星系Ultra Diffuse Galaxy的标准）里，相对偏袒达到了相当惊人的水平——和暗晕质量大于$10^{13}M\_{\odot}$的星系群差不多。**作者还检查了这些矮星系的暗晕质量（通过恒星质量-暗晕质量关系，以及中性氢气体动力学两种独立方法），发现这些星系的暗晕质量确实都在$10^{11.5}M\_{\odot}$以下，并且不同样本之间差别很小，甚至越弥散（偏袒也越大）的矮星系暗晕质量还要更小。
+### How Robust Is This Result?
+As Carl Sagan famously noted, extraordinary claims require extraordinary evidence. The authors systematically tested potential systematics:
+- **Sample completeness**: Repeating the measurement on a lower-redshift ($z &#92;le 0.04$), slightly more massive ($8.5 &#60; &#92;log(M&#95;&#42;/M&#95;&#92;odot) &#60; 9$) volume-complete subsample produced the exact same trend (Figure 4b).
+- **Cosmic variance**: Splitting the main sample by sky region and redshift yielded consistent results across halves.
+- **Satellite contamination**: Contamination by satellites in massive groups or clusters could boost clustering, but primarily on small scales; its impact on the large-scale bias measured here is minimal.
+- **Measurement errors in galaxy properties**: Random measurement noise would blur differences between subsamples rather than create a stronger signal, unless it possessed an unexplained large-scale spatial correlation.
 
-这一结果绝对是超乎星系天文学家直觉的。这要求我们思考在暗晕质量之外的解释偏袒的机制。
+### Is It Assembly Bias?
+With halo mass ruled out as the driver, the natural next step is testing **assembly bias**. Using the constrained ELUCID simulation (which reconstructs the local large-scale structure, minimizing cosmic variance), the authors performed abundance matching between stellar surface density $&#92;Sigma&#95;&#42;$ and halo formation redshift $z&#95;f$. They found that **only a strong negative correlation between $&#92;Sigma&#95;&#42;$ and $z&#95;f$—meaning diffuse dwarfs form preferentially in very old halos—can reproduce the observed clustering via assembly bias** (Figure 5a).
 
+<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/06.png" | relative_url }}" alt="Figure 5 (Original Fig. 3): Comparison of observations with IllustrisTNG, L-Galaxies, and SIDM predictions for relative bias and halo formation time vs. surface density."><figcaption>Figure 5 (Original paper Fig. 3): Top-left: relative bias vs. surface density for observations (orange), IllustrisTNG hydrodynamical simulation (green), and L-Galaxies semi-analytic model (purple). Bottom-left: corresponding surface density vs. halo formation time. Right panels: predictions from self-interacting dark matter (SIDM) compared with observations.</figcaption></figure>
 
-### 这个神奇的结果有多可靠？
-正如传奇天文学家卡尔·萨根所说，非凡的主张需要非凡的证据。作者为了让结果有说服力，仔细地排除了若干潜在的系统效应。
-- 首先，作者考虑了**样本的完备性**问题。他们选择了一个低红移（$z\le 0.04$）、稍大质量（$8.5<\log M\_\*/M\_\odot<9$）的子样本，使其具有比主样本高得多的完备性，然后进行了完全一样的成团性测量，得到的结果如图4b所示，与主样本如出一辙。
-- 之后，作者还考虑了**宇宙方差**的影响。他们把主样本按照天区分布和红移分布各自分成两个样本（实际上也是一个null test），进行成团性测量，得到的结果仍然非常一致。
-- 如果样本中有大量**大星系群或者星系团的卫星星系**的污染，那么理论上也能造成很强的成团性。但是作者经过检查发现，这种效应主要影响小尺度的成团性，对于他们测量偏袒的大尺度影响很小。
-- **星系属性测量的不确定性**对结果虽然有影响，但除非它们具有某种神秘的大尺度相关性，不然只会让不同样本之间的区别变小，而不是变大。
+### Can $&#92;Lambda$CDM Galaxy Formation Models Reproduce It?
+Testing standard $&#92;Lambda$CDM galaxy formation models—the IllustrisTNG hydrodynamical simulation and the L-Galaxies semi-analytic model—revealed that neither reproduces the steep bias–$&#92;Sigma&#95;&#42;$ trend (Figure 5a). Checking their predicted $&#92;Sigma&#95;&#42;$–$z&#95;f$ relations explains why: one predicts a weak *positive* correlation and the other predicts no correlation at all—nothing like the strong negative correlation required by observations.
 
-### 这个偏袒是组装偏袒吗？
-既然发现了一个不依赖于暗晕质量的偏袒，那么一个自然的想法是，看看**它和暗晕的形成历史有没有关系，是不是组装偏袒**。作者用ELUCID模拟*（这是一个重构模拟，能重构出近邻的大尺度结构，因此宇宙方差的影响很小）*中的暗晕，用面密度$\Sigma\_\*$和暗晕形成时间$z\_f$做丰度匹配（abundance matching，*就是把$\Sigma\_\*$从大到小排序，把$z\_f$从小到大排序，然后把对应序号的星系放到对应序号的暗物质晕里；实际的操作会引入一定的弥散，用相关系数$\rho$表示*），发现只有**当面密度和暗晕形成时间有一个很强的负相关**的情况，换句话说，就是**弥散的矮星系都形成在很古老的暗晕里**，才能够用组装偏袒来解释这个神奇的成团性趋势。如图5a，需要一个很高的相关系数（很强的相关性）才可以复现观测结果。
+Diffuse dwarfs have previously posed small-scale challenges to CDM (such as the core–cusp problem). While **supernova-driven gas outflows** have often been invoked on small scales, such baryonic feedback does not couple strongly to halo formation time and thus **cannot explain this large-scale bias–surface-density relation**.
 
-<figure class="blog-fig"><img src="{{ "/images/blog/dwarf-galaxy-clustering/06.png" | relative_url }}" alt="图5，原文图3. 左上角展示了不同模拟样本以及观测中，相对偏袒和面密度的关系。其中橙色是观测结果，绿色是流体数值模拟结果，紫色是半解析模型结果。左下角是对应的面密度和暗晕形成时间的关系。右上角是自相互作用暗物质给出的相对偏袒和面密度的关系，以及与观测的对比。右下角是对应的面密度和暗晕形成时间的关系。"><figcaption>图5，原文图3. 左上角展示了不同模拟样本以及观测中，相对偏袒和面密度的关系。其中橙色是观测结果，绿色是流体数值模拟结果，紫色是半解析模型结果。左下角是对应的面密度和暗晕形成时间的关系。右上角是自相互作用暗物质给出的相对偏袒和面密度的关系，以及与观测的对比。右下角是对应的面密度和暗晕形成时间的关系。</figcaption></figure>
+## Self-Interacting Dark Matter to the Rescue
+Turning beyond collisionless CDM, the authors considered **self-interacting dark matter (SIDM)**—a broad class of models in which dark matter particles experience small-scale self-scattering, redistributing energy in dense halo centers to form flatter density cores. SIDM has already enjoyed notable success in addressing small-scale dwarf galaxy puzzles.
 
+Why does SIDM work here? First, **on large scales SIDM behaves virtually identically to CDM**, producing the same cosmic web, halo formation histories, and **assembly bias**. Second, self-interactions gradually scatter dark matter out of halo centers, so **older halos have had more time to carve out larger constant-density cores**. Because observations link low-surface-brightness dwarfs to larger cores, this naturally establishes a **strong negative correlation between halo formation time and stellar surface density**—explaining the anomalous large-scale clustering!
 
-### $\Lambda$CDM和星系形成理论能复现这个结果吗？
+In Figures 5c and 5d, SIDM predictions across scattering cross-sections $&#92;sigma&#95;m$ match both the observed bias–$&#92;Sigma&#95;&#42;$ trend and the required $&#92;Sigma&#95;&#42;$–$z&#95;f$ relation remarkably well. **SIDM thus bridges small-scale dwarf structure and large-scale assembly bias in a single stroke.**
 
-作者采用了目前流行的宇宙学流体数值模拟illustrisTNG，以及半解析模型L-Galaxies，作为基于$\Lambda$CDM的星系形成理论的代表。直接从它们的矮星系里测量面密度-相对偏袒关系，根本得不到这么强的关系（如图5a）。如果进一步去检查它们预言的面密度-暗晕形成时间关系，会发现它们一个预言的是弱的正相关，另一个预言的是没有关系。**根本无法制造要解释观测结果所需的强负相关**。也就是说，**CDM和星系形成理论遇到了挑战**。
+## Summary
+This is an impressive result—both the group-level clustering bias of diffuse dwarfs and the elegant SIDM explanation. Even more striking is that it was achieved entirely with classic public SDSS data, highlighting both the authors' insight and the lasting value of astronomy's open-data culture.
 
-在小尺度上，弥散矮星系也对CDM和星系形成理论提出过挑战，被称为$\Lambda$CDM模型的小尺度危机，包括小尺度的密度轮廓是尖峰
-还是平坦的核等。过去，**超新星驱动的气体外流**被用来解释这些问题，但这样的小尺度效应目前来看与暗晕的形成历史没什么关系，因而也**无法解释这里发现的偏袒-面密度关系**，无法作为弥散矮星系形成的通用模型。
+From a scientific perspective, two questions stand out:
+- Has observational detection of assembly bias been so difficult in the past partly because standard CDM simulations mispredict how observable galaxy properties map onto halo formation history?
+- As SIDM simulations mature, can large-scale clustering of diffuse dwarfs place quantitative constraints on the dark matter self-interaction cross-section and particle mass?
 
-## 暗物质自相互作用来救场
-
-既然冷暗物质模型难以解释，作者就试图在它的基础上加点料。**自相互作用暗物质（SIDM）**是近年来在跑数值模拟，以及解决小尺度危机上相对成功的一类模型，顾名思义，它们就是**给冷暗物质加上了一个小尺度的自相互作用，使得它们可以在高密度区域把一些能量传递出去，从而形成更平的小尺度密度轮廓**。这是一种比唯象更唯象的模型，或者说，与其说是一种模型，不如说是一种很多暗物质粒子模型都有的行为。**通过引入暗物质的自相互作用，人们已经成功地解释了很多弥散矮星系的小尺度问题**。
-
-为什么在这个问题上，暗物质自相互作用能救场呢？首先是因为**它和冷暗物质在大尺度上的行为足够相似**，可以产生一样的大尺度结构和暗晕形成历史，因而具有**一样的组装偏袒**；其次，自相互作用会导致暗晕中心的暗物质粒子逐渐跑出去，而**形成越久的暗晕有**更多的时间进行这样的过程，就可以得到**一个更大的核**（*暗晕中央密度均匀的区域*）。小尺度的观测发现**低面密度的矮星系更可能在更大的核里**，于是结合这两点，我们就得到了暗晕形成时间和面密度的**负相关**，也就能解释这样的反常成团性信号了。
-
-在图5的c和d中，作者展示了不同散射截面$\sigma\_m$的自相互作用暗物质对面密度-偏袒关系和面密度-暗晕形成时间的预言，完美地和观测结果匹配。可见，**暗物质的自相互作用不仅能解决弥散星系里的小尺度问题，还能和组装偏袒结合，解决弥散矮星系的大尺度成团性问题。**
-
-作者还对自相互作用暗物质和星系面密度的关系进行了进一步的讨论，但笔者对此就没有那么关心了，感兴趣的读者建议自己阅读。
-
-## 总结
-这无疑是一个非常impressive（令人印象深刻）的结果，尤其是弥散矮星系的偏袒居然能和星系群相比，以及自相互作用暗物质对这个结果的完美解释。更让人印象深刻的是，这个工作完全是基于老的、公开的数据开展的，既体现了作者的慧眼独具，也展示了天文社群长期以来的数据公开制度的优越性。
-
-从科学的角度来看，笔者对几个问题感兴趣：
-- 过去对组装偏差的探测如此艰难，会不会是因为模拟预言的可观测量和暗晕形成历史之间的关系有问题（像这个工作一样，因为暗物质模型的问题而无法给出面密度和暗晕形成时间的关系）？
-- 随着以后的SIDM模拟的发展，我们能不能通过弥散矮星系的大尺度成团性，去限制暗物质自相互作用的具体属性，包括截面和质量？
-
-这些都令笔者对大尺度结构和暗物质的这种另类结合充满了期待！
-
-
-> 本账号“坐镜观天”是一个天文学术、科普公众号，主要发布arxiv最新天文论文的原创解读，翻译英文的学术新闻以及Astrobite科普文章。定位是让有一定天文学背景知识的本科生、研究生能读懂。目标是做中文世界的astrobite。欢迎大家关注！
+This unexpected bridge between large-scale structure and dark matter microphysics is genuinely exciting to watch.
