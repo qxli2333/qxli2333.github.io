@@ -13,12 +13,17 @@ lang: en
 
 **ArXiv**: https://arxiv.org/abs/2604.26015
 
-> Huizi said to Zhuangzi: "The King of Wei gave me the seed of a huge gourd. I planted it, and when it grew, the fruit held five bushels. I filled it with water, but it wasn't sturdy enough to lift itself. I split it into ladles, and they were too flat and shallow to hold anything. It wasn't that it wasn't impressively large—I smashed it because it was useless."
->
-> Zhuangzi replied: "You really are clumsy at putting large things to use. A family in Song had a salve that kept hands from chapping in winter, and for generations they used it only to bleach silk in icy water. A traveler heard of it and offered a hundred pieces of gold for the recipe. The family met and said, 'For generations we have bleached silk and never made more than a few gold pieces; today in a single morning we can sell our craft for a hundred. Let's sell it.' The traveler took the recipe to the King of Wu. When Yue attacked, the King put him in command of a winter naval battle against Yue, where he routed the enemy and was rewarded with a fief. The power to keep hands from chapping was the very same—yet one man won a fief while another stayed stuck bleaching silk. The difference lay in how it was used. Now you have a five-bushel gourd; why didn't you think of lashing it into a great float and drifting across rivers and lakes, instead of worrying that it was too flat to hold water? Your mind must still be tangled in underbrush!"
-> — *Zhuangzi, Free and Easy Wandering*
+In the ancient Chinese philosophical text *Zhuangzi*, Huizi complains that he grew a huge gourd but could find no use for it, so he smashed it. Zhuangzi responds with the story of a family in the state of Song who had a secret remedy that kept their hands from chapping in winter. For generations, they used it only to earn a modest living washing silk in cold water.
 
-The parable tells of a family in the state of Song who guarded an heirloom salve that prevented frostbitten hands, yet used it for generations only to earn a meager living washing silk in winter. A traveler bought the formula for a hundred gold pieces, presented it to the King of Wu, and used it to keep soldiers' hands nimble in a winter naval battle—routing Yue and winning a fief. As Zhuangzi observes, "the difference lay in how it was used": even a great tool gathers dust until it finds the right stage.
+A traveler heard of the remedy, bought the formula for a hundred pieces of gold, and presented it to the King of Wu. When war broke out with Yue, the king put him in command of a winter naval battle. With the help of the remedy, his troops defeated the enemy, and he was rewarded with a fief.
+
+The same remedy earned one man a fief and others a modest living. As Zhuangzi observed, the difference lay in what it was used for. Even an excellent tool may go to waste until the right application is found.
+
+> 惠子谓庄子曰：“魏王贻我大瓠之种，我树之成而实五石，以盛水浆，其坚不能自举也。剖之以为瓢，则瓠落无所容。非不呺然大也。吾为其无用而掊之。”
+>
+> 庄子曰：“夫子固拙于用大矣。宋人有善为不龟手之药者，世世以洴澼絖为事。客闻之，请买其方百金。聚族而谋曰：‘我世世为洴澼絖，不过数金，今一朝而鬻技百金，请与之。’客得之以说吴王。越有难，吴王使之将，冬与越人水战，大败越人。裂地而封之。能不龟手一也，或以封，或不免于洴澼絖。则所用之异也。今子有五石之瓠，何不虑以为大樽，而浮于江湖，而忧其瓠落无所容？则夫子犹有蓬之心也夫！”
+>
+> ——《庄子·逍遥游》
 
 The paper introduced here plays the role of that traveler pitching the King of Wu. It pairs an obscure weak-lensing measurement technique with an obscure cosmological probe, repackaging them into a clean, robust, high-precision "thousand-gold remedy" for measuring dark energy. Whether it ultimately works in practice still depends on how well the "anti-chapping salve" performs on real data, but the idea itself is remarkably elegant.
 
