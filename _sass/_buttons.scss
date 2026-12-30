@@ -121,7 +121,12 @@
   (facebook, $facebook-color),
   (twitter, $twitter-color),
   (google-plus, $google-plus-color),
-  (linkedin, $linkedin-color);
+  (linkedin, $linkedin-color),
+  (x, #111111),
+  (bluesky, #0069c7),
+  (weibo, #bd2927),
+  (wechat, #16784a),
+  (qq, #1568a8);
 
   @each $socialnetwork, $color in $social {
     &--#{$socialnetwork} {

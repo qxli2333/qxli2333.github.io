@@ -1,16 +1,27 @@
 {% include base_path %}
 {% assign current_lang = page.lang | default: "en" %}
+{% assign share_url = base_path | append: page.url %}
+{% assign share_title = page.title | default: site.title | strip_html | replace: "&apos;", "'" | replace: "&amp;", "&" | replace: "&quot;", '"' %}
+{% assign share_text = share_title | append: " " | append: share_url %}
 
-<section class="page__share">
+<section class="page__share" data-share-url="{{ share_url | escape }}">
   {% if current_lang == 'zh' %}
     <h4 class="page__share-title">分享到</h4>
-  {% elsif site.data.ui-text[site.locale].share_on_label %}
-    <h4 class="page__share-title">{{ site.data.ui-text[site.locale].share_on_label | default: "Share on" }}</h4>
+    <a href="https://service.weibo.com/share/share.php?url={{ share_url | url_encode }}&amp;title={{ share_title | url_encode }}" class="btn btn--weibo" title="分享到微博" target="_blank" rel="noopener noreferrer"><i class="fab fa-weibo" aria-hidden="true"></i> 微博</a>
+    <button type="button" class="btn btn--wechat" data-share-copy data-copy-success="链接已复制，可在微信中粘贴分享。" data-copy-failure="请手动复制下方链接。" title="复制链接到微信分享"><i class="fab fa-weixin" aria-hidden="true"></i> 微信（复制链接）</button>
+    <a href="https://connect.qq.com/widget/shareqq/index.html?url={{ share_url | url_encode }}&amp;title={{ share_title | url_encode }}" class="btn btn--qq" title="分享到 QQ" target="_blank" rel="noopener noreferrer"><i class="fab fa-qq" aria-hidden="true"></i> QQ</a>
+    <button type="button" class="btn" data-share-copy data-copy-success="链接已复制。" data-copy-failure="请手动复制下方链接。" title="复制链接"><i class="fas fa-copy" aria-hidden="true"></i> 复制链接</button>
+    <p class="page__share-status" role="status" aria-live="polite" hidden></p>
+    <input class="page__share-link" type="text" readonly aria-label="分享链接" hidden>
+  {% else %}
+    <h4 class="page__share-title">Share on</h4>
+    <a href="https://x.com/intent/tweet?text={{ share_title | url_encode }}&amp;url={{ share_url | url_encode }}" class="btn btn--x" title="Share on X" target="_blank" rel="noopener noreferrer">X</a>
+    <a href="https://bsky.app/intent/compose?text={{ share_text | url_encode }}" class="btn btn--bluesky" title="Share on Bluesky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}" class="btn btn--facebook" title="Share on Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook" aria-hidden="true"></i> Facebook</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | url_encode }}" class="btn btn--linkedin" title="Share on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+    <button type="button" class="btn" data-share-copy data-copy-success="Link copied." data-copy-failure="Copy the link below." title="Copy link"><i class="fas fa-copy" aria-hidden="true"></i> Copy link</button>
+    <p class="page__share-status" role="status" aria-live="polite" hidden></p>
+    <input class="page__share-link" type="text" readonly aria-label="Share link" hidden>
   {% endif %}
-
-  <a href="https://twitter.com/intent/tweet?text={{ base_path }}{{ page.url }}" class="btn btn--twitter" title="{% if current_lang == 'zh' %}分享到{% else %}{{ site.data.ui-text[site.locale].share_on_label | default: 'Share on' }}{% endif %} Twitter"><i class="fab fa-twitter" aria-hidden="true"></i><span> Twitter</span></a>
-
-  <a href="https://www.facebook.com/sharer/sharer.php?u={{ base_path }}{{ page.url }}" class="btn btn--facebook" title="{% if current_lang == 'zh' %}分享到{% else %}{{ site.data.ui-text[site.locale].share_on_label | default: 'Share on' }}{% endif %} Facebook"><i class="fab fa-facebook" aria-hidden="true"></i><span> Facebook</span></a>
-
-  <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ base_path }}{{ page.url }}" class="btn btn--linkedin" title="{% if current_lang == 'zh' %}分享到{% else %}{{ site.data.ui-text[site.locale].share_on_label | default: 'Share on' }}{% endif %} LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i><span> LinkedIn</span></a>
 </section>
+<script src="{{ '/assets/js/share.js' | relative_url }}" defer></script>
