@@ -1,6 +1,7 @@
 ---
 title: "发现外星生命证据的历史性时刻？为时尚早！"
 permalink: /blog/k2-18b-dms/
+blog_date: "2025-04-19"
 ---
 
 **标题**：New Constraints on DMS and DMDS in the Atmosphere of K2-18 b from JWST MIRI （詹姆斯韦伯望远镜中红外仪器对系外行星K2-18 b大气中二甲硫醚和二甲二硫醚分子的新限制）

@@ -1076,6 +1076,13 @@ code, kbd {
     transition: color 0.15s ease;
   }
 
+  &__date {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.45rem;
+    font-variant-numeric: tabular-nums;
+  }
+
   &__excerpt {
     font-size: 0.85rem;
     line-height: 1.65;

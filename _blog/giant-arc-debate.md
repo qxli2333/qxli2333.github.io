@@ -1,6 +1,7 @@
 ---
 title: "“巨弧”风云：改写教科书的重磅发现，还是算法的“脑补”？【深度解读】"
 permalink: /blog/giant-arc-debate/
+blog_date: "2025-05-26"
 ---
 
 **标题**：The Giant Arc —— Filament of Figment? （巨弧——虚假的纤维？）

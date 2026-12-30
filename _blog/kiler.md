@@ -1,6 +1,7 @@
 ---
 title: "引力透镜的千金之药：新的暗能量探针 KiLeR"
 permalink: /blog/kiler/
+blog_date: "2026-04-30"
 ---
 
 **标题**：Kinematic Lensing Ratio: Reviving Weak Lensing Cosmography as a Geometric Dark Energy Probe

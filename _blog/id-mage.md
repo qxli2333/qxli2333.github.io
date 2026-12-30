@@ -1,6 +1,7 @@
 ---
 title: "ID-MAGE：寻找类麦哲伦云星系的卫星星系"
 permalink: /blog/id-mage/
+blog_date: "2025-04"
 ---
 
 **标题**：Identifying Dwarfs of MC Analog GalaxiEs (ID-MAGE): The Search for Satellites Around Low-Mass Hosts

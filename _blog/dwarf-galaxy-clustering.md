@@ -1,6 +1,7 @@
 ---
 title: "矮星系成团性之谜：暗物质自相互作用的迹象？"
 permalink: /blog/dwarf-galaxy-clustering/
+blog_date: "2025-04-08"
 ---
 
 **标题**：Unexpected clustering pattern in dwarf galaxies challenges formation models （矮星系的意料之外的成团模式挑战星系形成模型）
