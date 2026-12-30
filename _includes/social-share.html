@@ -8,8 +8,6 @@
   {% if current_lang == 'zh' %}
     <h4 class="page__share-title">分享到</h4>
     <a href="https://service.weibo.com/share/share.php?url={{ share_url | url_encode }}&amp;title={{ share_title | url_encode }}" class="btn btn--weibo" title="分享到微博" target="_blank" rel="noopener noreferrer"><i class="fab fa-weibo" aria-hidden="true"></i> 微博</a>
-    <button type="button" class="btn btn--wechat" data-share-copy data-copy-success="链接已复制，可在微信中粘贴分享。" data-copy-failure="请手动复制下方链接。" title="复制链接到微信分享"><i class="fab fa-weixin" aria-hidden="true"></i> 微信（复制链接）</button>
-    <a href="https://connect.qq.com/widget/shareqq/index.html?url={{ share_url | url_encode }}&amp;title={{ share_title | url_encode }}" class="btn btn--qq" title="分享到 QQ" target="_blank" rel="noopener noreferrer"><i class="fab fa-qq" aria-hidden="true"></i> QQ</a>
     <button type="button" class="btn" data-share-copy data-copy-success="链接已复制。" data-copy-failure="请手动复制下方链接。" title="复制链接"><i class="fas fa-copy" aria-hidden="true"></i> 复制链接</button>
     <p class="page__share-status" role="status" aria-live="polite" hidden></p>
     <input class="page__share-link" type="text" readonly aria-label="分享链接" hidden>

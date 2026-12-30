@@ -124,9 +124,7 @@
   (linkedin, $linkedin-color),
   (x, #111111),
   (bluesky, #0069c7),
-  (weibo, #bd2927),
-  (wechat, #16784a),
-  (qq, #1568a8);
+  (weibo, #bd2927);
 
   @each $socialnetwork, $color in $social {
     &--#{$socialnetwork} {
