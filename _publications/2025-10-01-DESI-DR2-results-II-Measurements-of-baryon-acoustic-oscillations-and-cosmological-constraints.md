@@ -30,3 +30,9 @@ We present baryon acoustic oscillation (BAO) measurements from more than 14 mill
 </figure>
 
 [Access paper on ADS](https://ui.adsabs.harvard.edu/abs/2025PhRvD.112h3515A){:target="_blank"}
+
+### DESI Paper Guide
+
+[DESI DR2 Results: March 19 Guide](https://www.desi.lbl.gov/2025/03/19/desi-dr2-results-march-19-guide/) — DESI Collaboration, March 19, 2025.
+
+> The evidence for a time-evolving dark energy equation of state has increased since the Year 1 results, which is very exciting!
