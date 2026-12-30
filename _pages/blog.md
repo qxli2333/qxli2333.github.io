@@ -6,7 +6,7 @@ author_profile: true
 lang: en
 ---
 
-<p class="ui-hint">Popular science essays and astronomy research notes, also published on WeChat Official Account (坐镜观天).</p>
+<p class="ui-hint">Popular science essays and astronomy research notes, originally written in Chinese and translated into English by Gemini. Read the <a href="{{ "/zh/blog/" | relative_url }}">Chinese originals</a> (also published on WeChat Official Account 坐镜观天).</p>
 
 {% assign articles = site.blog | sort: "blog_date" | reverse %}
 <div class="ui-blog-grid">

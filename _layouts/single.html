@@ -85,6 +85,12 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
+        {% if page.collection == 'blog' and page.lang == 'en' %}
+          {% include language-alternate.html %}
+          {% if alt_url %}
+            <p class="ui-hint">Originally written in Chinese and translated into English by Gemini. <a href="{{ alt_url | relative_url }}">Read the Chinese original.</a></p>
+          {% endif %}
+        {% endif %}
         {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{% if current_lang == 'zh' %}直达链接{% else %}{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}{% endif %}</a></div>{% endif %}
       </section>
